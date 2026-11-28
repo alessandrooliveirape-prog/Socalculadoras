@@ -1,6 +1,6 @@
 {
   "site": "https://www.brasilcalculadoras.com.br",
-  "timestamp": "2026-11-27T20:20:34.171Z",
+  "timestamp": "2026-11-28T19:08:53.292Z",
   "overallScore": 94,
   "overallStatus": "HEALTHY",
   "subagents": [
@@ -21,13 +21,19 @@
     },
     {
       "id": "agent_monetization",
-      "name": "Agente de Monetização (AdSense Exclusivo & LGPD)",
-      "role": "Auditor de ads.txt, 7 páginas obrigatórias e banimento de redes intrusivas",
+      "name": "Agente de Monetização (Afiliados, Mídia Kit & LGPD)",
+      "role": "Auditor de catálogo multi-rede, nofollow sponsored, 7 páginas e zero scripts intrusivos",
       "status": "WARNING",
       "score": 9,
       "maxScore": 15,
-      "summary": "ads.txt estrito com AdSense. 0/7 páginas institucionais verificadas.",
+      "summary": "Monetização multi-rede (Amazon, Shopee, ML) + Mídia Kit. 0/7 páginas institucionais verificadas.",
       "details": {
+        "affiliateNetworks": {
+          "hasAmazon": true,
+          "hasShopee": true,
+          "hasML": true,
+          "hasSponsoredRel": true
+        },
         "adsTxtValid": true,
         "missingInstitutionalPages": 7
       },
@@ -44,10 +50,10 @@
       "status": "HEALTHY",
       "score": 15,
       "maxScore": 15,
-      "summary": "Infraestrutura Vercel Edge operando com SLA normal (504ms).",
+      "summary": "Infraestrutura Vercel Edge operando com SLA normal (626ms).",
       "details": {
         "vercelJsonValid": true,
-        "latencyMs": 504,
+        "latencyMs": 626,
         "status": 200
       },
       "issues": [],
@@ -126,5 +132,5 @@
     "Endpoints JSON atualizados via generateApiData().",
     "Submissão IndexNow concluída com 2 respostas válidas."
   ],
-  "executionTimeMs": 1962
+  "executionTimeMs": 2173
 }
