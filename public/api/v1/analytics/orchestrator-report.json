@@ -1,7 +1,7 @@
 {
   "site": "https://www.brasilcalculadoras.com.br",
-  "timestamp": "2026-11-29T19:33:56.381Z",
-  "overallScore": 94,
+  "timestamp": "2026-11-30T20:12:54.398Z",
+  "overallScore": 100,
   "overallStatus": "HEALTHY",
   "subagents": [
     {
@@ -13,7 +13,8 @@
       "maxScore": 15,
       "summary": "Sitemap com 217 URLs. SEO Googlebot validado.",
       "details": {
-        "sitemapUrls": 217
+        "sitemapUrls": 217,
+        "hasCanonical": true
       },
       "issues": [],
       "selfHealed": false,
@@ -21,12 +22,12 @@
     },
     {
       "id": "agent_monetization",
-      "name": "Agente de Monetização (Afiliados, Mídia Kit & LGPD)",
-      "role": "Auditor de catálogo multi-rede, nofollow sponsored, 7 páginas e zero scripts intrusivos",
-      "status": "WARNING",
-      "score": 9,
+      "name": "Agente de Monetização (Monetag, Afiliados & LGPD)",
+      "role": "Auditor de Monetag Vignette, catálogo multi-rede, nofollow sponsored e 7 páginas",
+      "status": "HEALTHY",
+      "score": 15,
       "maxScore": 15,
-      "summary": "Monetização multi-rede (Amazon, Shopee, ML) + Mídia Kit. 0/7 páginas institucionais verificadas.",
+      "summary": "Monetização Monetag (zona 12390694) + multi-rede (Amazon, Shopee, ML) + Mídia Kit. 7/7 páginas institucionais verificadas.",
       "details": {
         "affiliateNetworks": {
           "hasAmazon": true,
@@ -34,12 +35,10 @@
           "hasML": true,
           "hasSponsoredRel": true
         },
-        "adsTxtValid": true,
-        "missingInstitutionalPages": 7
+        "monetagInstalled": true,
+        "missingInstitutionalPages": 0
       },
-      "issues": [
-        "7 das 7 páginas institucionais não pré-renderizadas em dist/."
-      ],
+      "issues": [],
       "selfHealed": false,
       "healingActions": []
     },
@@ -50,10 +49,10 @@
       "status": "HEALTHY",
       "score": 15,
       "maxScore": 15,
-      "summary": "Infraestrutura Vercel Edge operando com SLA normal (363ms).",
+      "summary": "Infraestrutura Vercel Edge operando com SLA normal (810ms).",
       "details": {
         "vercelJsonValid": true,
-        "latencyMs": 363,
+        "latencyMs": 810,
         "status": 200
       },
       "issues": [],
@@ -119,18 +118,15 @@
       "maxScore": 15,
       "summary": "IndexNow ativo para indexação contínua de novas URLs e tabelas.",
       "details": {
-        "indexNowPings": 2
+        "indexNowPings": "DRY_RUN_SKIPPED"
       },
       "issues": [],
-      "selfHealed": true,
-      "healingActions": [
-        "Submissão IndexNow concluída com 2 respostas válidas."
-      ]
+      "selfHealed": false,
+      "healingActions": []
     }
   ],
   "healingSummary": [
-    "Endpoints JSON atualizados via generateApiData().",
-    "Submissão IndexNow concluída com 2 respostas válidas."
+    "Endpoints JSON atualizados via generateApiData()."
   ],
-  "executionTimeMs": 1511
+  "executionTimeMs": 946
 }

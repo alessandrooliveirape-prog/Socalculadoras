@@ -24,7 +24,6 @@ const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 
-const EXPECTED_ADS_TXT_LINE = 'google.com, pub-8160658026927094, DIRECT, f08c47fec0942fa0';
 const EXPECTED_ROBOTS_TXT = `User-agent: *\r\nAllow: /\r\nDisallow: /api/\r\nDisallow: /*?*utm_*\r\nDisallow: /*?*ref=*\r\nDisallow: /admin*\r\n\r\nUser-agent: Mediapartners-Google\r\nAllow: /\r\n\r\n# Sitemap corporativo dinâmico indexável para SPA\r\nSitemap: https://www.brasilcalculadoras.com.br/sitemap.xml\r\n`;
 const INSTITUTIONAL_SLUGS = [
   'politica-de-privacidade',
@@ -223,9 +222,9 @@ async function main() {
   }
 
   // ----------------------------------------------------------------------
-  // ETAPA 2: REPARO DE LINKS INTERNOS, ADS.TXT, ROBOTS.TXT E SITEMAP.XML
+  // ETAPA 2: REPARO DE LINKS INTERNOS, ROBOTS.TXT E SITEMAP.XML
   // ----------------------------------------------------------------------
-  console.log('🔗 [Etapa 2/4] Auditando links internos, ads.txt, robots.txt e sitemap.xml...');
+  console.log('🔗 [Etapa 2/4] Auditando links internos, robots.txt e sitemap.xml...');
   const validCalcIds = new Set(CALCULATORS_CATALOG.map(c => c.id));
 
   for (const article of GUIDES_ARTICLES) {
@@ -234,14 +233,6 @@ async function main() {
         unresolvedIssues.push(`Link quebrado no guia "${article.slug}": calculadora "${rc.id}" não encontrada.`);
       }
     }
-  }
-
-  // Verificar public/ads.txt
-  const adsTxtPath = path.join(ROOT_DIR, 'public', 'ads.txt');
-  const currentAdsTxt = fs.existsSync(adsTxtPath) ? fs.readFileSync(adsTxtPath, 'utf-8').trim() : '';
-  if (currentAdsTxt !== EXPECTED_ADS_TXT_LINE) {
-    fs.writeFileSync(adsTxtPath, `${EXPECTED_ADS_TXT_LINE}\n`, 'utf-8');
-    healingActions.push('Restaurado public/ads.txt exclusivamente para o publisher oficial do Google AdSense.');
   }
 
   // Verificar public/robots.txt

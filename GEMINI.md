@@ -12,8 +12,7 @@ Este documento define os padrões arquiteturais, diretivas de monetização e fl
   - **Mercado Livre Afiliados** (`VITE_ML_AFFILIATE_TAG`, padrão `alessandrooliveira727`, `matt_tool=32650250`)
   - **Mídia Kit & Patrocínio Direto** (`/anunciantes`) para parceiros de finanças, contabilidade PJ, crédito, seguros e educação.
 - **Conformidade de Links & Transparência:** Todo link de afiliado deve utilizar `rel="noopener noreferrer nofollow sponsored"` e exibir aviso explícito de remuneração por compras qualificadas, sem espaços publicitários vazios.
-- **ads.txt Limpo em Standby:** O arquivo `public/ads.txt` mantém exclusivamente o identificador do Google AdSense (`google.com, pub-8160658026927094, DIRECT, f08c47fec0942fa0`) sem redes intrusivas.
-- **Zero Scripts Intrusivos / Popups:** É terminantemente proibido reintroduzir scripts intrusivos de monetização como Monetag (`vignette.min.js`, `n6wxm.com`), pop-unders ou redirecionamentos automáticos.
+- **Monetag Ativa (AdSense Descartado):** O Google AdSense foi descartado permanentemente (`public/ads.txt` não mantém mais o publisher do AdSense). A monetização programática ativa utiliza o Vignette Banner da **Monetag** (`zone='12390694'`, `https://n6wxm.com/vignette.min.js`) instalado intencionalmente em `index.html`, em conjunto com Amazon, Shopee e Mercado Livre Afiliados.
 - **Páginas Institucionais Obrigatórias:** As 7 páginas institucionais canônicas (`/sobre`, `/contato`, `/politica-de-privacidade`, `/termos-de-uso`, `/cookies`, `/transparencia-adsense`, `/anunciantes`) devem ser sempre pré-renderizadas via SSG em HTML puro com status 200 OK.
 
 ---

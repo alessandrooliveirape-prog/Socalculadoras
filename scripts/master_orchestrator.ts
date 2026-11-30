@@ -4,8 +4,8 @@
  * BRASIL CALCULADORAS MASTER MULTIAGENT ORCHESTRATOR & SRE v2.0 (2026)
  * ======================================================================
  * Coordena 7 subagentes especializados (100 pontos totais), audita saúde
- * técnica, SEO/SSG Googlebot, monetização AdSense exclusiva (7 páginas institucionais,
- * ads.txt e zero redes terceiras intrusivas), infraestrutura Edge/CDN,
+ * técnica, SEO/SSG Googlebot, monetização (Monetag Vignette, afiliados multi-rede e
+ * 7 páginas institucionais), infraestrutura Edge/CDN,
  * catálogo de 160+ calculadoras interativas, navegação contextual,
  * API Pública v1 (JSON estático + Widgets) e o 7º Agente de Tração &
  * Expansão Long-Tail com IndexNow ativo, persistindo relatórios em JSON,
@@ -35,8 +35,6 @@ const SENDER_EMAIL = 'BrasilCalculadoras SRE <onboarding@resend.dev>';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
 
-const ADSENSE_PUB_ID = 'ca-pub-8160658026927094';
-const ADSENSE_PUB_RAW = ADSENSE_PUB_ID.replace('ca-', '');
 const GOOGLEBOT_UA = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
 
 const IS_DRY_RUN = process.argv.includes('--dry-run');
@@ -122,8 +120,8 @@ async function runAgentSeoGsc(): Promise<SubagentReport> {
 async function runAgentMonetization(): Promise<SubagentReport> {
   const report: SubagentReport = {
     id: 'agent_monetization',
-    name: 'Agente de Monetização (Afiliados, Mídia Kit & LGPD)',
-    role: 'Auditor de catálogo multi-rede, nofollow sponsored, 7 páginas e zero scripts intrusivos',
+    name: 'Agente de Monetização (Monetag, Afiliados & LGPD)',
+    role: 'Auditor de Monetag Vignette, catálogo multi-rede, nofollow sponsored e 7 páginas',
     status: 'HEALTHY',
     score: 15,
     maxScore: 15,
@@ -154,18 +152,19 @@ async function runAgentMonetization(): Promise<SubagentReport> {
     report.issues.push('Arquivos de monetização (monetizationCatalog.ts / AffiliateRecommendationCard.tsx) ausentes.');
   }
 
-  // 2. Checagem do ads.txt limpo (sem redes intrusivas)
-  const adsTxtPath = path.join(ROOT_DIR, 'public', 'ads.txt');
-  if (fs.existsSync(adsTxtPath)) {
-    const adsTxt = fs.readFileSync(adsTxtPath, 'utf-8');
-    const hasGoogle = adsTxt.includes(ADSENSE_PUB_RAW);
-    const hasMonetag = /monetag|propeller|adcash/i.test(adsTxt);
-    report.details.adsTxtValid = hasGoogle && !hasMonetag;
-
-    if (hasMonetag) {
+  // 2. Checagem de Monetag Vignette no index.html (zona 12390694)
+  const indexPath = path.join(ROOT_DIR, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    const html = fs.readFileSync(indexPath, 'utf-8');
+    const hasMonetagScript = html.includes('n6wxm.com/vignette.min.js') && html.includes("12390694");
+    report.details.monetagInstalled = hasMonetagScript;
+    if (!hasMonetagScript) {
       report.score -= 5;
-      report.issues.push('Redes intrusivas de terceiros detectadas no ads.txt.');
+      report.issues.push('Tag Monetag Vignette (zona 12390694) ausente no index.html.');
     }
+  } else {
+    report.score -= 5;
+    report.issues.push('Arquivo index.html não encontrado.');
   }
 
   // 3. 7 Páginas Institucionais Obrigatórias
@@ -193,18 +192,8 @@ async function runAgentMonetization(): Promise<SubagentReport> {
     report.issues.push(`${missingPages} das 7 páginas institucionais não pré-renderizadas em dist/.`);
   }
 
-  // 4. Checagem de Monetag no index.html
-  const indexPath = path.join(ROOT_DIR, 'index.html');
-  if (fs.existsSync(indexPath)) {
-    const html = fs.readFileSync(indexPath, 'utf-8');
-    if (/vignette\.min\.js|n6wxm\.com|monetag/i.test(html)) {
-      report.score -= 5;
-      report.issues.push('Scripts da Monetag detectados no index.html.');
-    }
-  }
-
   report.status = report.score >= 13 ? 'HEALTHY' : report.score >= 8 ? 'WARNING' : 'CRITICAL';
-  report.summary = `Monetização multi-rede (Amazon, Shopee, ML) + Mídia Kit. ${7 - missingPages}/7 páginas institucionais verificadas.`;
+  report.summary = `Monetização Monetag (zona 12390694) + multi-rede (Amazon, Shopee, ML) + Mídia Kit. ${7 - missingPages}/7 páginas institucionais verificadas.`;
   return report;
 }
 
@@ -451,7 +440,7 @@ ${statusEmoji} *Score Geral:* ${masterReport.overallScore}/100 [${masterReport.o
 
 *Status dos 7 Subagentes:*
 1. SEO & SSG: ${masterReport.subagents[0].score}/15
-2. AdSense & LGPD: ${masterReport.subagents[1].score}/15
+2. Monetag & Afiliados: ${masterReport.subagents[1].score}/15
 3. Infra & Edge CDN: ${masterReport.subagents[2].score}/15
 4. Catálogo Anti-Thin: ${masterReport.subagents[3].score}/15
 5. Navegação & QuickSwitch: ${masterReport.subagents[4].score}/15
@@ -543,7 +532,7 @@ async function runMasterOrchestrator() {
   console.log('📡 [1/7] Executando subagente SEO, SSG Googlebot & Search Console...');
   const a1 = await runAgentSeoGsc();
 
-  console.log('💰 [2/7] Executando subagente de Monetização (AdSense Exclusivo & 7 páginas)...');
+  console.log('💰 [2/7] Executando subagente de Monetização (Monetag, Afiliados & 7 páginas)...');
   const a2 = await runAgentMonetization();
 
   console.log('⚡ [3/7] Executando subagente de Infraestrutura & Edge CDN...');
