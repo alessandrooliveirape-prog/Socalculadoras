@@ -12,7 +12,7 @@ interface AdSenseBannerProps {
 
 /**
  * Wrapper retrocompatível que substitui os antigos blocos vazios do AdSense
- * por recomendações contextuais multi-rede (Amazon, Shopee, Mercado Livre e Patrocínio).
+ * por recomendações contextuais multi-rede (Shopee, Mercado Livre e Patrocínio).
  */
 export const AdSenseBanner: React.FC<AdSenseBannerProps> = ({
   category,

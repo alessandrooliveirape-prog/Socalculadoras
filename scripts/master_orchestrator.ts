@@ -13,6 +13,7 @@
  */
 
 import * as dotenv from 'dotenv';
+import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
@@ -34,6 +35,8 @@ const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'alessandrooliveirape@gmail.com';
 const SENDER_EMAIL = 'BrasilCalculadoras SRE <onboarding@resend.dev>';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '';
+const GA4_PROPERTY_ID = (process.env.GA4_PROPERTY_ID || '').trim();
+const GA4_SERVICE_ACCOUNT_JSON = (process.env.GA4_SERVICE_ACCOUNT_JSON || process.env.GOOGLE_SERVICE_ACCOUNT_JSON || '').trim();
 
 const GOOGLEBOT_UA = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
 
@@ -56,12 +59,27 @@ interface SubagentReport {
   healingActions: string[];
 }
 
+interface Ga4Traffic24h {
+  available: boolean;
+  source: string;
+  periodLabel: string;
+  activeUsers: number;
+  sessions: number;
+  screenPageViews: number;
+  avgSessionDurationSec: number;
+  avgSessionDurationFormatted: string;
+  pagesPerVisitor: number;
+  pagesPerSession: number;
+  note?: string;
+}
+
 interface MasterReport {
   site: string;
   timestamp: string;
   overallScore: number;
   overallStatus: AgentStatus;
   subagents: SubagentReport[];
+  analytics24h?: Ga4Traffic24h;
   healingSummary: string[];
   executionTimeMs: number;
 }
@@ -138,14 +156,13 @@ async function runAgentMonetization(): Promise<SubagentReport> {
   if (fs.existsSync(catalogPath) && fs.existsSync(cardPath)) {
     const catalogSrc = fs.readFileSync(catalogPath, 'utf-8');
     const cardSrc = fs.readFileSync(cardPath, 'utf-8');
-    const hasAmazon = catalogSrc.includes('AMAZON_ASSOCIATE_TAG');
     const hasShopee = catalogSrc.includes('SHOPEE_CATEGORY_LINKS');
     const hasML = catalogSrc.includes('ML_CATEGORY_LINKS');
     const hasSponsoredRel = cardSrc.includes('nofollow sponsored');
-    report.details.affiliateNetworks = { hasAmazon, hasShopee, hasML, hasSponsoredRel };
-    if (!hasAmazon || !hasShopee || !hasSponsoredRel) {
+    report.details.affiliateNetworks = { hasShopee, hasML, hasSponsoredRel };
+    if (!hasShopee || !hasML || !hasSponsoredRel) {
       report.score -= 4;
-      report.issues.push('Configuração multi-afiliados ou atributo rel="nofollow sponsored" incompleto.');
+      report.issues.push('Configuração multi-afiliados (Shopee/ML) ou atributo rel="nofollow sponsored" incompleto.');
     }
   } else {
     report.score -= 5;
@@ -193,7 +210,7 @@ async function runAgentMonetization(): Promise<SubagentReport> {
   }
 
   report.status = report.score >= 13 ? 'HEALTHY' : report.score >= 8 ? 'WARNING' : 'CRITICAL';
-  report.summary = `Monetização Monetag (zona 12390694) + multi-rede (Amazon, Shopee, ML) + Mídia Kit. ${7 - missingPages}/7 páginas institucionais verificadas.`;
+  report.summary = `Monetização Monetag (zona 12390694) + multi-rede (Shopee, ML) + Mídia Kit. ${7 - missingPages}/7 páginas institucionais verificadas.`;
   return report;
 }
 
@@ -418,6 +435,164 @@ async function runAgentOrganicGrowth(): Promise<SubagentReport> {
 }
 
 // ======================================================================
+// MÉTRICAS DE AUDIÊNCIA REAL (GA4 DATA API - ÚLTIMAS 24H)
+// ======================================================================
+function formatDurationSec(totalSeconds: number): string {
+  const sec = Math.max(0, Math.round(totalSeconds));
+  const mins = Math.floor(sec / 60);
+  const rem = sec % 60;
+  return mins > 0 ? `${mins}m ${rem}s` : `${rem}s`;
+}
+
+function parseServiceAccountCredentials(raw: string): { client_email: string; private_key: string } | null {
+  if (!raw) return null;
+  try {
+    let jsonStr = raw;
+    if (!raw.trim().startsWith('{')) {
+      if (fs.existsSync(raw)) {
+        jsonStr = fs.readFileSync(raw, 'utf-8');
+      } else {
+        jsonStr = Buffer.from(raw, 'base64').toString('utf-8');
+      }
+    }
+    const parsed = JSON.parse(jsonStr);
+    if (parsed.client_email && parsed.private_key) {
+      return {
+        client_email: String(parsed.client_email),
+        private_key: String(parsed.private_key).replace(/\\n/g, '\n')
+      };
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+async function fetchGa4Last24hMetrics(): Promise<Ga4Traffic24h> {
+  const baseUnavailable = (note: string): Ga4Traffic24h => ({
+    available: false,
+    source: 'GA4 Data API v1beta',
+    periodLabel: 'Últimas 24h (ontem-hoje)',
+    activeUsers: 0,
+    sessions: 0,
+    screenPageViews: 0,
+    avgSessionDurationSec: 0,
+    avgSessionDurationFormatted: '0s',
+    pagesPerVisitor: 0,
+    pagesPerSession: 0,
+    note
+  });
+
+  if (!GA4_PROPERTY_ID || !GA4_SERVICE_ACCOUNT_JSON) {
+    return baseUnavailable('Configure GA4_PROPERTY_ID e GA4_SERVICE_ACCOUNT_JSON para coletar métricas reais do GA4.');
+  }
+
+  const creds = parseServiceAccountCredentials(GA4_SERVICE_ACCOUNT_JSON);
+  if (!creds) {
+    return baseUnavailable('Credenciais GA4_SERVICE_ACCOUNT_JSON inválidas.');
+  }
+
+  try {
+    const nowSec = Math.floor(Date.now() / 1000);
+    const toBase64Url = (obj: unknown) => Buffer.from(JSON.stringify(obj)).toString('base64url');
+    const header = toBase64Url({ alg: 'RS256', typ: 'JWT' });
+    const payload = toBase64Url({
+      iss: creds.client_email,
+      scope: 'https://www.googleapis.com/auth/analytics.readonly',
+      aud: 'https://oauth2.googleapis.com/token',
+      exp: nowSec + 3600,
+      iat: nowSec
+    });
+    const signingInput = `${header}.${payload}`;
+    const signature = crypto.createSign('RSA-SHA256').update(signingInput).sign(creds.private_key, 'base64url');
+    const assertion = `${signingInput}.${signature}`;
+
+    const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+        assertion
+      }).toString()
+    });
+
+    if (!tokenRes.ok) {
+      return baseUnavailable(`Erro OAuth2 GA4 (HTTP ${tokenRes.status}).`);
+    }
+
+    const tokenData = (await tokenRes.json()) as { access_token?: string };
+    if (!tokenData.access_token) {
+      return baseUnavailable('Token OAuth2 GA4 ausente na resposta.');
+    }
+
+    const reportRes = await fetch(
+      `https://analyticsdata.googleapis.com/v1beta/properties/${encodeURIComponent(GA4_PROPERTY_ID)}:runReport`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${tokenData.access_token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          dateRanges: [{ startDate: 'yesterday', endDate: 'today' }],
+          metrics: [
+            { name: 'activeUsers' },
+            { name: 'sessions' },
+            { name: 'screenPageViews' },
+            { name: 'averageSessionDuration' },
+            { name: 'screenPageViewsPerUser' },
+            { name: 'screenPageViewsPerSession' }
+          ]
+        })
+      }
+    );
+
+    if (!reportRes.ok) {
+      return baseUnavailable(`Erro GA4 Data API (HTTP ${reportRes.status}).`);
+    }
+
+    const reportData = (await reportRes.json()) as {
+      rows?: Array<{ metricValues?: Array<{ value?: string }> }>;
+    };
+    const vals = reportData.rows?.[0]?.metricValues || [];
+    const activeUsers = Math.round(Number(vals[0]?.value || 0));
+    const sessions = Math.round(Number(vals[1]?.value || 0));
+    const screenPageViews = Math.round(Number(vals[2]?.value || 0));
+    const avgSessionDurationSec = Number(vals[3]?.value || 0);
+    const pagesPerVisitorRaw = Number(vals[4]?.value || 0);
+    const pagesPerSessionRaw = Number(vals[5]?.value || 0);
+
+    const pagesPerVisitor =
+      pagesPerVisitorRaw > 0
+        ? Number(pagesPerVisitorRaw.toFixed(2))
+        : activeUsers > 0
+          ? Number((screenPageViews / activeUsers).toFixed(2))
+          : 0;
+    const pagesPerSession =
+      pagesPerSessionRaw > 0
+        ? Number(pagesPerSessionRaw.toFixed(2))
+        : sessions > 0
+          ? Number((screenPageViews / sessions).toFixed(2))
+          : 0;
+
+    return {
+      available: true,
+      source: 'GA4 Data API v1beta',
+      periodLabel: 'Últimas 24h (ontem-hoje)',
+      activeUsers,
+      sessions,
+      screenPageViews,
+      avgSessionDurationSec: Number(avgSessionDurationSec.toFixed(1)),
+      avgSessionDurationFormatted: formatDurationSec(avgSessionDurationSec),
+      pagesPerVisitor,
+      pagesPerSession
+    };
+  } catch (err: any) {
+    return baseUnavailable(`Falha ao consultar GA4 Data API: ${err?.message || 'erro desconhecido'}`);
+  }
+}
+
+// ======================================================================
 // DISPACHO DE NOTIFICAÇÕES (TELEGRAM & RESEND)
 // ======================================================================
 async function dispatchNotifications(masterReport: MasterReport) {
@@ -428,6 +603,11 @@ async function dispatchNotifications(masterReport: MasterReport) {
 
   const dataHora = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
   const statusEmoji = masterReport.overallStatus === 'HEALTHY' ? '🟢' : masterReport.overallStatus === 'WARNING' ? '🟡' : '🔴';
+
+  const a24 = masterReport.analytics24h;
+  const tgAnalyticsBlock = a24?.available
+    ? `\n📈 *Audiência Real (GA4 - Últimas 24h):*\n• Visitantes Reais: ${a24.activeUsers.toLocaleString('pt-BR')} (${a24.sessions.toLocaleString('pt-BR')} visitas)\n• Tempo Médio / Sessão: ${a24.avgSessionDurationFormatted}\n• Páginas / Visitante: ${a24.pagesPerVisitor.toFixed(2)} (${a24.screenPageViews.toLocaleString('pt-BR')} visualizações)`
+    : `\n📈 *Audiência Real (GA4 - Últimas 24h):*\n• Indisponível (${a24?.note || 'configure GA4_PROPERTY_ID e GA4_SERVICE_ACCOUNT_JSON'})`;
 
   // 1. Telegram Push
   if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
@@ -446,6 +626,7 @@ ${statusEmoji} *Score Geral:* ${masterReport.overallScore}/100 [${masterReport.o
 5. Navegação & QuickSwitch: ${masterReport.subagents[4].score}/15
 6. API Pública v1: ${masterReport.subagents[5].score}/10
 7. Tração & IndexNow: ${masterReport.subagents[6].score}/15
+${tgAnalyticsBlock}
 
 🌐 www.brasilcalculadoras.com.br`;
 
@@ -492,6 +673,16 @@ ${statusEmoji} *Score Geral:* ${masterReport.overallScore}/100 [${masterReport.o
               `).join('')}
             </tbody>
           </table>
+          ${a24?.available ? `
+          <div style="margin-top: 18px; padding: 14px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px;">
+            <h3 style="margin: 0 0 8px; color: #1e40af; font-size: 14px;">📈 Audiência Real (GA4 — ${a24.periodLabel})</h3>
+            <ul style="margin: 0; padding-left: 18px; font-size: 13px; color: #1e293b; line-height: 1.7;">
+              <li><strong>Visitantes reais (24h):</strong> ${a24.activeUsers.toLocaleString('pt-BR')} (${a24.sessions.toLocaleString('pt-BR')} visitas / sessões)</li>
+              <li><strong>Tempo médio por sessão:</strong> ${a24.avgSessionDurationFormatted}</li>
+              <li><strong>Páginas por visitante:</strong> ${a24.pagesPerVisitor.toFixed(2)} páginas (${a24.screenPageViews.toLocaleString('pt-BR')} visualizações totais)</li>
+            </ul>
+          </div>` : `
+          <p style="margin-top: 16px; font-size: 12px; color: #64748b;">📈 <strong>Audiência Real (GA4 24h):</strong> ${a24?.note || 'Aguardando configuração de GA4_PROPERTY_ID e GA4_SERVICE_ACCOUNT_JSON.'}</p>`}
           <p style="font-size: 11px; color: #64748b; margin-top: 20px;">Relatório gerado pelo Master Multiagent Orchestrator v2.0.</p>
         </div>
       `;
@@ -550,6 +741,9 @@ async function runMasterOrchestrator() {
   console.log('🚀 [7/7] Executando 7º Agente de Tração Orgânica & Expansão Long-Tail...');
   const a7 = await runAgentOrganicGrowth();
 
+  console.log('📈 [GA4] Coletando métricas de visitantes reais (últimas 24h)...');
+  const analytics24h = await fetchGa4Last24hMetrics();
+
   const subagents = [a1, a2, a3, a4, a5, a6, a7];
   const overallScore = subagents.reduce((acc, curr) => acc + curr.score, 0);
   const overallStatus: AgentStatus = overallScore >= 90 ? 'HEALTHY' : overallScore >= 70 ? 'WARNING' : 'CRITICAL';
@@ -560,6 +754,7 @@ async function runMasterOrchestrator() {
     overallScore,
     overallStatus,
     subagents,
+    analytics24h,
     healingSummary: subagents.flatMap(s => s.healingActions),
     executionTimeMs: Date.now() - startTime
   };
@@ -576,6 +771,14 @@ async function runMasterOrchestrator() {
   console.log('======================================================================');
   for (const s of subagents) {
     console.log(`[${s.status.padEnd(8)}] ${s.name.padEnd(52)}: ${s.score}/${s.maxScore} pts`);
+  }
+  console.log('\n📈 AUDIÊNCIA REAL (GA4 - ÚLTIMAS 24H):');
+  if (analytics24h.available) {
+    console.log(`   • Visitantes reais : ${analytics24h.activeUsers.toLocaleString('pt-BR')} (${analytics24h.sessions.toLocaleString('pt-BR')} visitas)`);
+    console.log(`   • Tempo médio/sessão: ${analytics24h.avgSessionDurationFormatted}`);
+    console.log(`   • Páginas/visitante : ${analytics24h.pagesPerVisitor.toFixed(2)} (${analytics24h.screenPageViews.toLocaleString('pt-BR')} visualizações)`);
+  } else {
+    console.log(`   • Indisponível: ${analytics24h.note}`);
   }
   console.log(`\n⏱️ Tempo total de auditoria: ${(masterReport.executionTimeMs / 1000).toFixed(2)}s`);
 

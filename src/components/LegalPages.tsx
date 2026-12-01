@@ -132,12 +132,12 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onNavigateHome }) =>
 
             <h2 className="text-lg font-bold text-slate-900 mt-4 mb-2">3. Programas de Afiliados, Parceiros Comerciais e Cookies</h2>
             <p>
-              Para sustentar a gratuidade integral de todas as 175 calculadoras e guias sem cobrança de assinatura ou cadastro, o Brasil Calculadoras participa de programas oficiais de afiliados (<strong>Amazon Associados</strong>, <strong>Shopee Afiliados</strong> e <strong>Mercado Livre Afiliados</strong>) e de parcerias comerciais diretas claramente identificadas. Quando você clica em um botão de recomendação e realiza uma compra qualificada no site parceiro, podemos receber uma comissão sem qualquer acréscimo no valor pago por você.
+              Para sustentar a gratuidade integral de todas as 175 calculadoras e guias sem cobrança de assinatura ou cadastro, o Brasil Calculadoras participa de programas oficiais de afiliados (<strong>Shopee Afiliados</strong> e <strong>Mercado Livre Afiliados</strong>) e de parcerias comerciais diretas claramente identificadas. Quando você clica em um botão de recomendação e realiza uma compra qualificada no site parceiro, podemos receber uma comissão sem qualquer acréscimo no valor pago por você.
             </p>
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 my-2 flex flex-col gap-3">
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider m-0">Cláusula de Transparência sobre Cookies de Parceiros &amp; Telemetria:</h3>
               <ul className="list-disc pl-5 text-xs text-slate-600 flex flex-col gap-2 m-0">
-                <li><strong>Atribuição de Afiliados:</strong> Ao acessar links externos marcados com <code>rel="nofollow sponsored"</code>, as plataformas parceiras (Amazon, Shopee ou Mercado Livre) utilizam cookies próprios em seus respectivos domínios para atribuir a indicação comercial.</li>
+                <li><strong>Atribuição de Afiliados:</strong> Ao acessar links externos marcados com <code>rel="nofollow sponsored"</code>, as plataformas parceiras (Shopee ou Mercado Livre) utilizam cookies próprios em seus respectivos domínios para atribuir a indicação comercial.</li>
                 <li><strong>Sigilo Absoluto das Simulações:</strong> Os números digitados nas calculadoras nunca são enviados a parceiros comerciais, lojas afiliadas ou redes de anúncios.</li>
                 <li><strong>Controle de Preferências:</strong> Você pode gerenciar ou bloquear cookies de terceiros diretamente no navegador ou ajustar eventuais preferências nas <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline font-semibold">Configurações de Anúncios do Google</a> e em <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline font-semibold">aboutads.info/choices</a>.</li>
               </ul>
@@ -192,7 +192,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onNavigateHome }) =>
 
             <h2 className="text-lg font-bold text-slate-900 mt-4 mb-2">4. Sustentação por Afiliados, Patrocínios e Atualizações dos Termos</h2>
             <p>
-              A plataforma mantém-se gratuita ao público sem barreiras de cadastro graças a recomendações contextuais em programas de afiliados (Amazon, Shopee e Mercado Livre), parcerias diretas com anunciantes e links informativos transparentes. Reservamo-nos o direito de atualizar estes Termos de Uso e ampliar ou refatorar ferramentas a qualquer momento para acompanhar mudanças tributárias, melhorias de usabilidade ou exigências regulatórias aplicáveis no Brasil.
+              A plataforma mantém-se gratuita ao público sem barreiras de cadastro graças a recomendações contextuais em programas de afiliados (Shopee e Mercado Livre), parcerias diretas com anunciantes e links informativos transparentes. Reservamo-nos o direito de atualizar estes Termos de Uso e ampliar ou refatorar ferramentas a qualquer momento para acompanhar mudanças tributárias, melhorias de usabilidade ou exigências regulatórias aplicáveis no Brasil.
             </p>
           </section>
         </article>
@@ -242,7 +242,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onNavigateHome }) =>
 
             <h2 className="text-lg font-bold text-slate-900 mt-2 mb-1">Independência Editorial e Canal de Melhoria Contínua</h2>
             <p>
-              O portal opera de forma independente, financiado de forma transparente por parcerias comerciais diretas e programas de afiliados sinalizados (Amazon Associados, Shopee Afiliados e Mercado Livre Afiliados), mantendo todas as calculadoras livres de paywalls ou vendas casadas. Sugestões de novas ferramentas, apontamentos sobre mudanças legais recentes ou dúvidas conceituais enviadas pelos visitantes em <a href="/contato" className="text-blue-600 underline font-semibold">Contato</a> alimentam diretamente nosso ciclo contínuo de manutenção estrutural.
+              O portal opera de forma independente, financiado de forma transparente por parcerias comerciais diretas e programas de afiliados sinalizados (Shopee Afiliados e Mercado Livre Afiliados), mantendo todas as calculadoras livres de paywalls ou vendas casadas. Sugestões de novas ferramentas, apontamentos sobre mudanças legais recentes ou dúvidas conceituais enviadas pelos visitantes em <a href="/contato" className="text-blue-600 underline font-semibold">Contato</a> alimentam diretamente nosso ciclo contínuo de manutenção estrutural.
             </p>
 
             <div className="bg-blue-50 border border-blue-150 rounded-2xl p-5 mt-2 flex flex-col gap-2">
@@ -327,7 +327,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onNavigateHome }) =>
               <form onSubmit={handleContactSubmit} className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col gap-4">
                 <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider m-0">Enviar Mensagem</h3>
                 <p className="text-[11px] text-slate-500 m-0">Campos marcados com <span aria-hidden="true">*</span> são obrigatórios.</p>
-                
+
                 <div>
                   <label htmlFor="contato-nome" className="block text-xs font-semibold text-slate-700 mb-1">Seu Nome Completo <span aria-hidden="true">*</span></label>
                   <input
@@ -480,7 +480,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onNavigateHome }) =>
             <ul className="list-disc pl-5 space-y-2.5">
               <li><strong>Cookies Essenciais e LocalStorage Funcional:</strong> Guardam no próprio dispositivo suas escolhas de consentimento de privacidade (<code>cc_adsense_consent</code>), o histórico rápido das últimas calculadoras acessadas (<code>brasilcalculadoras_recent_tools_v1</code>) e preferências visuais de navegação, garantindo fluidez sem exigir criação de conta.</li>
               <li><strong>Cookies Analíticos Agregados (Google Analytics 4):</strong> Mensuram métricas agregadas de audiência, páginas mais consultadas, cliques em recomendações e desempenho técnico de carregamento para orientar melhorias contínuas nas calculadoras e nos guias editoriais.</li>
-              <li><strong>Cookies de Atribuição de Afiliados (Amazon, Shopee e Mercado Livre):</strong> Quando você clica voluntariamente em um link de recomendação de produto para visitar uma loja parceira, o varejista de destino utiliza cookies próprios em seu domínio para contabilizar eventual comissão de indicação sem alterar o preço final ao consumidor.</li>
+              <li><strong>Cookies de Atribuição de Afiliados (Shopee e Mercado Livre):</strong> Quando você clica voluntariamente em um link de recomendação de produto para visitar uma loja parceira, o varejista de destino utiliza cookies próprios em seu domínio para contabilizar eventual comissão de indicação sem alterar o preço final ao consumidor.</li>
             </ul>
 
             <h2 className="text-lg font-bold text-slate-900 mt-2 mb-1">Como Gerenciar, Revogar ou Bloquear Cookies</h2>
@@ -507,7 +507,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onNavigateHome }) =>
               No <strong>Brasil Calculadoras</strong>, todas as 175 calculadoras especializadas, os 21 hubs de categoria e os guias aprofundados da seção editorial estão disponíveis de forma irrestrita e sem assinatura paga (zero paywall). Nossa infraestrutura de servidores em nuvem, auditoria periódica das tabelas de INSS, IRRF e CLT e criação contínua de artigos educativos são financiadas de forma transparente por <strong>recomendações contextuais de afiliados</strong> e <strong>patrocínios diretos</strong> em espaço sinalizado.
             </p>
             <p>
-              Participamos dos programas oficiais da <strong>Amazon Associados</strong>, <strong>Shopee Afiliados</strong> e <strong>Mercado Livre Afiliados</strong>. Selecionamos livros técnicos, equipamentos e utilidades realmente relacionados a cada calculadora, utilizando estritamente a marcação <code>rel="nofollow sponsored"</code> e informando de modo claro ao leitor quando há link comissionado.
+              Participamos dos programas oficiais da <strong>Shopee Afiliados</strong> e <strong>Mercado Livre Afiliados</strong>. Selecionamos livros técnicos, equipamentos e utilidades realmente relacionados a cada calculadora, utilizando estritamente a marcação <code>rel="nofollow sponsored"</code> e informando de modo claro ao leitor quando há link comissionado.
             </p>
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 my-2 flex flex-col gap-2">
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider m-0">Diretrizes de Qualidade Comercial e UX:</h3>

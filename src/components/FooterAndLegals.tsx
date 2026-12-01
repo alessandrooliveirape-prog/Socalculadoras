@@ -182,7 +182,7 @@ export const FooterAndLegals: React.FC<FooterAndLegalsProps> = ({ onCategoryClic
               Portal mantido 100% gratuito, sem cadastro e com processamento local no navegador.
             </p>
             <p className="text-[9.5px] text-slate-400 leading-normal font-sans">
-              Participamos dos programas de afiliados da Amazon, Shopee e Mercado Livre. Compras feitas pelos links recomendados ajudam a manter o portal gratuito.
+              Participamos dos programas de afiliados da Shopee e do Mercado Livre. Compras feitas pelos links recomendados ajudam a manter o portal gratuito.
             </p>
           </div>
         </div>
@@ -208,7 +208,7 @@ export const FooterAndLegals: React.FC<FooterAndLegalsProps> = ({ onCategoryClic
             <div>
               <h3 className="text-xs font-bold text-slate-800 leading-tight">Consentimento de Cookies e Transparência</h3>
               <p className="text-[10px] text-slate-600 leading-relaxed mt-1">
-                Utilizamos cookies essenciais, medição agregada no Google Analytics 4 e links de afiliados parceiros (Amazon, Shopee e Mercado Livre) em conformidade com a LGPD para manter todas as calculadoras gratuitas.
+                Utilizamos cookies essenciais, medição agregada no Google Analytics 4 e links de afiliados parceiros (Shopee e Mercado Livre) em conformidade com a LGPD para manter todas as calculadoras gratuitas.
               </p>
             </div>
           </div>
@@ -260,7 +260,7 @@ export const FooterAndLegals: React.FC<FooterAndLegalsProps> = ({ onCategoryClic
             <p>O portal coleta de forma automatizada logs técnicos como endereços de IP, tipo de navegador, páginas de referência e tempo de permanência voluntária com o único intuito de aprimoramento da infraestrutura técnica e de segurança da informação.</p>
 
             <h4 className="text-xs font-bold text-slate-800">2. Parcerias de Afiliados, Patrocínios e Cookies de Terceiros</h4>
-            <p>Participamos de programas de afiliados oficiais (incluindo <strong>Amazon Associados</strong>, <strong>Shopee Afiliados</strong> e <strong>Mercado Livre Afiliados</strong>) e exibimos recomendações comerciais claramente sinalizadas. Ao clicar em um link externo patrocinado, a loja parceira pode registrar cookies próprios de atribuição de compra sem qualquer vínculo com os valores numéricos inseridos nas calculadoras.</p>
+            <p>Participamos de programas de afiliados oficiais (incluindo <strong>Shopee Afiliados</strong> e <strong>Mercado Livre Afiliados</strong>) e exibimos recomendações comerciais claramente sinalizadas. Ao clicar em um link externo patrocinado, a loja parceira pode registrar cookies próprios de atribuição de compra sem qualquer vínculo com os valores numéricos inseridos nas calculadoras.</p>
             <p>Caso utilize publicidade programática no portal, o Google e parceiros podem empregar cookies configuráveis nas <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Configurações de Anúncios do Google</a>.</p>
 
             <h4 className="text-xs font-bold text-slate-800">3. Conformidade com a LGPD e GDPR</h4>

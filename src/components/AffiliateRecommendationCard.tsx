@@ -43,7 +43,6 @@ export const AffiliateRecommendationCard: React.FC<AffiliateRecommendationCardPr
   const {
     category: normalizedCategory,
     product,
-    amazonUrl,
     shopeeUrl,
     mercadoLivreUrl,
     serviceOffer
@@ -78,24 +77,6 @@ export const AffiliateRecommendationCard: React.FC<AffiliateRecommendationCardPr
         </div>
 
         <div className="flex flex-col gap-2 pt-1">
-          <a
-            href={amazonUrl}
-            target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
-            onClick={() =>
-              trackAffiliateClick({
-                network: 'amazon',
-                category: normalizedCategory,
-                productId: product.id,
-                placement
-              })
-            }
-            className="w-full inline-flex items-center justify-between gap-2 px-3 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] rounded-xl transition-colors shadow-2xs"
-          >
-            <span>Ver na Amazon</span>
-            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-          </a>
-
           <a
             href={shopeeUrl}
             target="_blank"
@@ -137,7 +118,7 @@ export const AffiliateRecommendationCard: React.FC<AffiliateRecommendationCardPr
 
         <div className="border-t border-slate-200/80 pt-2.5 flex flex-col gap-1.5">
           <p className="text-[9.5px] text-slate-500 leading-snug">
-            Links de afiliado (Amazon, Shopee e Mercado Livre). Sem custo extra para você.
+            Links de afiliado (Shopee e Mercado Livre). Sem custo extra para você.
           </p>
           <a
             href="/anunciantes"
@@ -185,23 +166,6 @@ export const AffiliateRecommendationCard: React.FC<AffiliateRecommendationCardPr
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap gap-1.5">
             <a
-              href={amazonUrl}
-              target="_blank"
-              rel="noopener noreferrer nofollow sponsored"
-              onClick={() =>
-                trackAffiliateClick({
-                  network: 'amazon',
-                  category: normalizedCategory,
-                  productId: product.id,
-                  placement
-                })
-              }
-              className="flex-1 min-w-[92px] inline-flex items-center justify-center gap-1 px-2.5 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] rounded-xl transition-colors"
-            >
-              <span>Amazon</span>
-              <ExternalLink className="w-3 h-3" aria-hidden="true" />
-            </a>
-            <a
               href={shopeeUrl}
               target="_blank"
               rel="noopener noreferrer nofollow sponsored"
@@ -239,7 +203,7 @@ export const AffiliateRecommendationCard: React.FC<AffiliateRecommendationCardPr
             )}
           </div>
           <p className="text-[9.5px] text-slate-500 leading-tight">
-            Links patrocinados de afiliados (Amazon, Shopee e Mercado Livre).
+            Links patrocinados de afiliados (Shopee e Mercado Livre).
           </p>
         </div>
       </div>
@@ -276,25 +240,6 @@ export const AffiliateRecommendationCard: React.FC<AffiliateRecommendationCardPr
         </div>
 
         <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
-          <a
-            href={amazonUrl}
-            target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
-            onClick={() =>
-              trackAffiliateClick({
-                network: 'amazon',
-                category: normalizedCategory,
-                productId: product.id,
-                placement
-              })
-            }
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-bold text-xs rounded-xl shadow-xs transition-all whitespace-nowrap"
-            title={`Ver ofertas de ${product.title} na Amazon`}
-          >
-            <span>Amazon</span>
-            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
-
           <a
             href={shopeeUrl}
             target="_blank"
@@ -339,7 +284,7 @@ export const AffiliateRecommendationCard: React.FC<AffiliateRecommendationCardPr
 
       <div className="border-t border-amber-200/60 pt-3 mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[10.5px] text-slate-500">
         <p className="leading-snug font-normal m-0">
-          Como participantes dos programas de afiliados da Amazon, Shopee e Mercado Livre, podemos ser remunerados por compras qualificadas — sem custo adicional para você.
+          Como participantes dos programas de afiliados da Shopee e do Mercado Livre, podemos ser remunerados por compras qualificadas — sem custo adicional para você.
         </p>
         <a
           href={serviceOffer.href}

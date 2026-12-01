@@ -3,20 +3,12 @@
  * Brasil Calculadoras (brasilcalculadoras.com.br)
  *
  * Redes integradas:
- *  - Amazon Associados (tag: chacerto-20)
  *  - Shopee Afiliados (ID: 18399541048, Sub_id 1: brasilcalculadoras, Sub_id 2: <categoria>)
  *  - Mercado Livre Afiliados (etiqueta: alessandrooliveira727, matt_tool: 32650250)
  *  - Patrocínio Direto / Mídia Kit (/anunciantes)
  *
  * Rotação determinística a cada 3 dias sem necessidade de backend.
  */
-
-export const AMAZON_ASSOCIATE_TAG =
-  (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_AMAZON_ASSOCIATE_TAG)
-    ? import.meta.env.VITE_AMAZON_ASSOCIATE_TAG
-    : (typeof process !== 'undefined' && process.env && process.env.VITE_AMAZON_ASSOCIATE_TAG)
-      ? process.env.VITE_AMAZON_ASSOCIATE_TAG
-      : 'chacerto-20';
 
 export const SHOPEE_AFFILIATE_ID =
   (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_SHOPEE_AFFILIATE_ID)
@@ -509,19 +501,11 @@ export function normalizeAffiliateCategory(category?: string): AffiliateCategory
 }
 
 /**
- * Gera o link oficial de busca de afiliado na Amazon Brasil com a tag configurada.
- */
-export function getAmazonAffiliateUrl(query: string, tag: string = AMAZON_ASSOCIATE_TAG): string {
-  return `https://www.amazon.com.br/s?k=${encodeURIComponent(query)}&tag=${encodeURIComponent(tag)}`;
-}
-
-/**
  * Retorna a recomendação rotacionada (a cada 3 dias) e os links das redes ativas para a categoria.
  */
 export function getRotatedRecommendation(category?: string, nowMs: number = Date.now()): {
   category: AffiliateCategory;
   product: AffiliateProduct;
-  amazonUrl: string;
   shopeeUrl: string;
   mercadoLivreUrl?: string;
   serviceOffer: CategoryServiceOffer;
@@ -537,7 +521,6 @@ export function getRotatedRecommendation(category?: string, nowMs: number = Date
   return {
     category: normalizedCategory,
     product,
-    amazonUrl: getAmazonAffiliateUrl(product.query, AMAZON_ASSOCIATE_TAG),
     shopeeUrl: SHOPEE_CATEGORY_LINKS[normalizedCategory] || SHOPEE_UNIVERSAL_LINK,
     mercadoLivreUrl: ML_CATEGORY_LINKS[normalizedCategory],
     serviceOffer: HIGH_INTENT_SERVICE_OFFERS[normalizedCategory],
@@ -549,7 +532,7 @@ export function getRotatedRecommendation(category?: string, nowMs: number = Date
  * Envia evento de clique em link de afiliado / patrocínio para o Google Analytics 4 (quando carregado).
  */
 export function trackAffiliateClick(params: {
-  network: 'amazon' | 'shopee' | 'mercadolivre' | 'sponsor';
+  network: 'shopee' | 'mercadolivre' | 'sponsor';
   category: string;
   productId: string;
   placement: string;

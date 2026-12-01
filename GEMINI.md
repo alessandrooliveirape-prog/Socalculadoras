@@ -7,12 +7,11 @@ Este documento define os padrões arquiteturais, diretivas de monetização e fl
 ## 🎯 1. Estratégia Multi-Monetização, Afiliados & Higiene Técnica
 
 - **Ecossistema Multi-Rede Ativo:** O portal opera com monetização contextual limpa e integrada à utilidade de cada calculadora, combinando:
-  - **Amazon Associados** (`VITE_AMAZON_ASSOCIATE_TAG`, padrão `chacerto-20`)
   - **Shopee Afiliados** (`VITE_SHOPEE_AFFILIATE_ID`, padrão `18399541048`, com `Sub_id 1=brasilcalculadoras` e `Sub_id 2=<categoria>`)
   - **Mercado Livre Afiliados** (`VITE_ML_AFFILIATE_TAG`, padrão `alessandrooliveira727`, `matt_tool=32650250`)
   - **Mídia Kit & Patrocínio Direto** (`/anunciantes`) para parceiros de finanças, contabilidade PJ, crédito, seguros e educação.
 - **Conformidade de Links & Transparência:** Todo link de afiliado deve utilizar `rel="noopener noreferrer nofollow sponsored"` e exibir aviso explícito de remuneração por compras qualificadas, sem espaços publicitários vazios.
-- **Monetag Ativa (AdSense Descartado):** O Google AdSense foi descartado permanentemente (`public/ads.txt` não mantém mais o publisher do AdSense). A monetização programática ativa utiliza o Vignette Banner da **Monetag** (`zone='12390694'`, `https://n6wxm.com/vignette.min.js`) instalado intencionalmente em `index.html`, em conjunto com Amazon, Shopee e Mercado Livre Afiliados.
+- **Monetag Ativa (AdSense e Amazon Descartados):** O Google AdSense e o programa Amazon Associados foram removidos. A monetização ativa utiliza exclusivamente o Vignette Banner da **Monetag** (`zone='12390694'`, `https://n6wxm.com/vignette.min.js`) instalado em `index.html`, em conjunto com Shopee e Mercado Livre Afiliados.
 - **Páginas Institucionais Obrigatórias:** As 7 páginas institucionais canônicas (`/sobre`, `/contato`, `/politica-de-privacidade`, `/termos-de-uso`, `/cookies`, `/transparencia-adsense`, `/anunciantes`) devem ser sempre pré-renderizadas via SSG em HTML puro com status 200 OK.
 
 ---
