@@ -1,7 +1,7 @@
 {
   "site": "https://www.brasilcalculadoras.com.br",
-  "timestamp": "2026-12-01T21:18:41.078Z",
-  "overallScore": 100,
+  "timestamp": "2026-12-02T09:29:14.156Z",
+  "overallScore": 94,
   "overallStatus": "HEALTHY",
   "subagents": [
     {
@@ -13,8 +13,7 @@
       "maxScore": 15,
       "summary": "Sitemap com 217 URLs. SEO Googlebot validado.",
       "details": {
-        "sitemapUrls": 217,
-        "hasCanonical": true
+        "sitemapUrls": 217
       },
       "issues": [],
       "selfHealed": false,
@@ -24,10 +23,10 @@
       "id": "agent_monetization",
       "name": "Agente de Monetização (Monetag, Afiliados & LGPD)",
       "role": "Auditor de Monetag Vignette, catálogo multi-rede, nofollow sponsored e 7 páginas",
-      "status": "HEALTHY",
-      "score": 15,
+      "status": "WARNING",
+      "score": 9,
       "maxScore": 15,
-      "summary": "Monetização Monetag (zona 12390694) + multi-rede (Shopee, ML) + Mídia Kit. 7/7 páginas institucionais verificadas.",
+      "summary": "Monetização Monetag (zona 12390694) + multi-rede (Shopee, ML) + Mídia Kit. 0/7 páginas institucionais verificadas.",
       "details": {
         "affiliateNetworks": {
           "hasShopee": true,
@@ -35,9 +34,11 @@
           "hasSponsoredRel": true
         },
         "monetagInstalled": true,
-        "missingInstitutionalPages": 0
+        "missingInstitutionalPages": 7
       },
-      "issues": [],
+      "issues": [
+        "7 das 7 páginas institucionais não pré-renderizadas em dist/."
+      ],
       "selfHealed": false,
       "healingActions": []
     },
@@ -48,10 +49,10 @@
       "status": "HEALTHY",
       "score": 15,
       "maxScore": 15,
-      "summary": "Infraestrutura Vercel Edge operando com SLA normal (941ms).",
+      "summary": "Infraestrutura Vercel Edge operando com SLA normal (298ms).",
       "details": {
         "vercelJsonValid": true,
-        "latencyMs": 941,
+        "latencyMs": 298,
         "status": 200
       },
       "issues": [],
@@ -117,11 +118,13 @@
       "maxScore": 15,
       "summary": "IndexNow ativo para indexação contínua de novas URLs e tabelas.",
       "details": {
-        "indexNowPings": "DRY_RUN_SKIPPED"
+        "indexNowPings": 2
       },
       "issues": [],
-      "selfHealed": false,
-      "healingActions": []
+      "selfHealed": true,
+      "healingActions": [
+        "Submissão IndexNow concluída com 2 respostas válidas."
+      ]
     }
   ],
   "analytics24h": {
@@ -138,7 +141,8 @@
     "note": "Configure GA4_PROPERTY_ID e GA4_SERVICE_ACCOUNT_JSON para coletar métricas reais do GA4."
   },
   "healingSummary": [
-    "Endpoints JSON atualizados via generateApiData()."
+    "Endpoints JSON atualizados via generateApiData().",
+    "Submissão IndexNow concluída com 2 respostas válidas."
   ],
-  "executionTimeMs": 1058
+  "executionTimeMs": 1956
 }
