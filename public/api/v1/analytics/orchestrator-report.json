@@ -1,7 +1,7 @@
 {
   "site": "https://www.brasilcalculadoras.com.br",
-  "timestamp": "2026-12-04T19:55:06.781Z",
-  "overallScore": 94,
+  "timestamp": "2026-12-05T19:31:49.245Z",
+  "overallScore": 100,
   "overallStatus": "HEALTHY",
   "subagents": [
     {
@@ -23,10 +23,10 @@
       "id": "agent_monetization",
       "name": "Agente de Monetização (Monetag, Afiliados & LGPD)",
       "role": "Auditor de Monetag Vignette, catálogo multi-rede, nofollow sponsored e 7 páginas",
-      "status": "WARNING",
-      "score": 9,
+      "status": "HEALTHY",
+      "score": 15,
       "maxScore": 15,
-      "summary": "Monetização Monetag (zona 12390694) + multi-rede (Shopee, ML) + Mídia Kit. 0/7 páginas institucionais verificadas.",
+      "summary": "Monetização Monetag (zona 12390694) + multi-rede (Shopee, ML) + Mídia Kit. 7/7 páginas institucionais verificadas.",
       "details": {
         "affiliateNetworks": {
           "hasShopee": true,
@@ -34,11 +34,9 @@
           "hasSponsoredRel": true
         },
         "monetagInstalled": true,
-        "missingInstitutionalPages": 7
+        "missingInstitutionalPages": 0
       },
-      "issues": [
-        "7 das 7 páginas institucionais não pré-renderizadas em dist/."
-      ],
+      "issues": [],
       "selfHealed": false,
       "healingActions": []
     },
@@ -49,10 +47,10 @@
       "status": "HEALTHY",
       "score": 15,
       "maxScore": 15,
-      "summary": "Infraestrutura Vercel Edge operando com SLA normal (166ms).",
+      "summary": "Infraestrutura Vercel Edge operando com SLA normal (35ms).",
       "details": {
         "vercelJsonValid": true,
-        "latencyMs": 166,
+        "latencyMs": 35,
         "status": 200
       },
       "issues": [],
@@ -144,5 +142,5 @@
     "Endpoints JSON atualizados via generateApiData().",
     "Submissão IndexNow concluída com 2 respostas válidas."
   ],
-  "executionTimeMs": 1159
+  "executionTimeMs": 3025
 }
