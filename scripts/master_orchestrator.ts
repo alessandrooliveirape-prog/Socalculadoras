@@ -185,6 +185,10 @@ async function runAgentMonetization(): Promise<SubagentReport> {
   }
 
   // 3. 7 Páginas Institucionais Obrigatórias
+  // Verificação em duas etapas: primeiro dist/ (pós-build) e, se a página não
+  // estiver lá, a URL ao vivo. O workflow do orchestrator roda sem build, então
+  // dist/ não existe no CI mesmo com as páginas publicadas — sem o fallback ao
+  // vivo o check gerava falso positivo ("não pré-renderizadas").
   const requiredPages = [
     'sobre',
     'contato',
@@ -195,18 +199,34 @@ async function runAgentMonetization(): Promise<SubagentReport> {
     'anunciantes'
   ];
 
+  const checkPageLive = async (page: string): Promise<boolean> => {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      const res = await fetch(`${SITE_URL}/${page}`, { signal: controller.signal });
+      clearTimeout(timeout);
+      return res.ok;
+    } catch {
+      return false;
+    }
+  };
+
   let missingPages = 0;
   const distDir = path.join(ROOT_DIR, 'dist');
   for (const page of requiredPages) {
     const htmlPath = path.join(distDir, page, 'index.html');
-    if (!fs.existsSync(htmlPath)) {
+    if (fs.existsSync(htmlPath)) {
+      continue;
+    }
+    const liveOk = await checkPageLive(page);
+    if (!liveOk) {
       missingPages++;
     }
   }
   report.details.missingInstitutionalPages = missingPages;
   if (missingPages > 0) {
     report.score -= Math.min(6, missingPages * 2);
-    report.issues.push(`${missingPages} das 7 páginas institucionais não pré-renderizadas em dist/.`);
+    report.issues.push(`${missingPages} das 7 páginas institucionais indisponíveis (nem em dist/ nem ao vivo).`);
   }
 
   report.status = report.score >= 13 ? 'HEALTHY' : report.score >= 8 ? 'WARNING' : 'CRITICAL';
