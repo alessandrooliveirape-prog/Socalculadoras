@@ -958,12 +958,12 @@ GUIDES_ARTICLES.forEach(article => {
 });
 console.log('✅ Guides Hub and Articles pre-rendered!');
 
-// 5. Pre-render Institutional & Legal Pages (AdSense & E-E-A-T Compliance)
+// 5. Pre-render Institutional & Legal Pages (Monetag & E-E-A-T Compliance)
 const legalPagesConfig = [
   {
     slug: 'cookies',
     title: 'Política de Cookies e Publicidade (LGPD) | Brasil Calculadoras',
-    description: 'Saiba como o Brasil Calculadoras utiliza cookies técnicos, analíticos (GA4) e publicitários (Google AdSense / DART) em total conformidade com a LGPD.',
+    description: 'Saiba como o Brasil Calculadoras utiliza cookies técnicos, analíticos (GA4) e publicitários (Monetag) em total conformidade com a LGPD.',
     heading: 'Política de Cookies e Gestão de Consentimento',
     content: `
       <p style="font-size: 14px; line-height: 1.7; color: #334155; margin-bottom: 20px;">Esta Política de Cookies explica com transparência como o portal <strong>Brasil Calculadoras</strong> utiliza cookies técnicos, armazenamento local (<code>localStorage</code>), métricas estatísticas e tecnologia de anúncios para manter todas as 175 ferramentas acessíveis gratuitamente sem exigir cadastro.</p>
@@ -973,16 +973,16 @@ const legalPagesConfig = [
       <ul style="font-size: 13.5px; line-height: 1.75; color: #475569; margin-bottom: 18px; padding-left: 20px;">
         <li><strong>Cookies Essenciais e LocalStorage Funcional:</strong> Registram preferências de consentimento (<code>cc_adsense_consent</code>) e histórico recente local de ferramentas usadas no dispositivo.</li>
         <li><strong>Cookies Analíticos Agregados (Google Analytics 4):</strong> Mensuram volume agregado de acessos e estabilidade de carregamento (Core Web Vitals) para guiar melhorias editoriais.</li>
-        <li><strong>Cookies de Publicidade (Google AdSense / Cookie DART):</strong> Permitem ao Google e parceiros exibirem anúncios contextuais ou baseados em interesses gerais de navegação, viabilizando a gratuidade do site.</li>
+        <li><strong>Cookies de Publicidade (Monetag):</strong> Permitem à Monetag e seus parceiros exibirem anúncios contextuais ou baseados em interesses gerais de navegação, viabilizando a gratuidade do site.</li>
       </ul>
       <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">3. Como Gerenciar ou Desativar Cookies</h2>
-      <p style="font-size: 13.5px; line-height: 1.7; color: #475569;">Você pode gerenciar ou bloquear cookies a qualquer momento nas configurações do seu navegador (Chrome, Safari, Firefox, Edge) ou desativar a personalização de anúncios diretamente nas <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-weight: 700;">Configurações de Anúncios do Google</a>.</p>
+      <p style="font-size: 13.5px; line-height: 1.7; color: #475569;">Você pode gerenciar ou bloquear cookies a qualquer momento nas configurações do seu navegador (Chrome, Safari, Firefox, Edge).</p>
     `
   },
   {
     slug: 'politica-de-privacidade',
     title: 'Política de Privacidade | Brasil Calculadoras',
-    description: 'Confira nossa Política de Privacidade. Saiba como seus dados são protegidos e como utilizamos cookies em conformidade com a LGPD e o Google AdSense.',
+    description: 'Confira nossa Política de Privacidade. Saiba como seus dados são protegidos e como utilizamos cookies em conformidade com a LGPD.',
     heading: 'Política de Privacidade',
     content: `
       <p style="font-size: 14px; line-height: 1.7; color: #334155; margin-bottom: 20px;">A sua privacidade e a segurança das informações de navegação são prioridades absolutas para o <strong>Brasil Calculadoras</strong> (<code>https://www.brasilcalculadoras.com.br</code>). Esta Política detalha o tratamento de informações em estrita observância à Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018) e ao GDPR.</p>
@@ -990,11 +990,11 @@ const legalPagesConfig = [
       <p style="font-size: 13.5px; line-height: 1.7; color: #475569; margin-bottom: 15px;">Todas as simulações efetuadas no portal — incluindo salários, cálculos rescisórios CLT, juros compostos, financiamento habitacional, tributos e índices de saúde — rodam integralmente no dispositivo do visitante. Nenhum dado digitado nos simuladores é enviado para bancos de dados remotos ou compartilhado com terceiros.</p>
       <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">2. Registros Técnicos e Google Analytics 4</h2>
       <p style="font-size: 13.5px; line-height: 1.7; color: #475569; margin-bottom: 15px;">Servidores de hospedagem e CDN mantêm logs técnicos padrão (IP anonimizado, navegador, data/hora e páginas acessadas) para segurança contra abusos e estatísticas agregadas de uso via GA4.</p>
-      <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">3. Cookies do Google AdSense (Cookie DART) e Parceiros</h2>
+      <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">3. Cookies de Publicidade (Monetag) e Parceiros</h2>
       <ul style="font-size: 13.5px; line-height: 1.75; color: #475569; margin-bottom: 18px; padding-left: 20px;">
-        <li>Terceiros, incluindo o <strong>Google</strong>, utilizam cookies para veicular anúncios com base em visitas anteriores do usuário a este portal ou a outros sites da Internet.</li>
-        <li>Com o uso de cookies de publicidade (incluindo o cookie DART), o Google e seus parceiros podem exibir anúncios pertinentes sem acessar dados inseridos nos simuladores.</li>
-        <li>Os visitantes podem desativar a publicidade personalizada acessando as <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-weight: 700;">Configurações de Anúncios do Google</a> ou <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-weight: 700;">aboutads.info/choices</a>.</li>
+        <li>Terceiros, incluindo a <strong>Monetag</strong>, utilizam cookies para veicular anúncios com base em visitas anteriores do usuário a este portal ou a outros sites da Internet.</li>
+        <li>Com o uso de cookies de publicidade, a Monetag e seus parceiros podem exibir anúncios pertinentes sem acessar dados inseridos nos simuladores.</li>
+        <li>Os visitantes podem desativar a publicidade personalizada nas configurações do navegador ou em <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" style="color: #1d4ed8; font-weight: 700;">aboutads.info/choices</a>.</li>
       </ul>
       <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">4. Dados de Contato e Direitos do Titular (LGPD)</h2>
       <p style="font-size: 13.5px; line-height: 1.7; color: #475569;">Mensagens enviadas voluntariamente pelo formulário de <a href="/contato" style="color: #1d4ed8; font-weight: 700;">Contato</a> são usadas exclusivamente para atendimento da solicitação. Solicitações de confirmação, correção ou exclusão previstas na LGPD podem ser encaminhadas ao e-mail institucional: <strong>contato@brasilcalculadoras.com.br</strong>.</p>
@@ -1012,7 +1012,7 @@ const legalPagesConfig = [
       <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">2. Conferência Profissional Obrigatória em Decisões Definitivas</h2>
       <p style="font-size: 13.5px; line-height: 1.7; color: #475569; margin-bottom: 15px;">Particularidades de acordos e convenções coletivas sindicais, regimes tributários específicos, alterações normativas recentes e condições individuais de saúde podem alterar valores reais. Antes de celebrar contratos financeiros, homologar rescisões trabalhistas, recolher tributos ou iniciar dietas, realize sempre conferência oficial junto a contador habilitado (CRC), advogado, instituição financeira ou médico/nutricionista.</p>
       <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">3. Propriedade Intelectual e Sustentação Gratuita</h2>
-      <p style="font-size: 13.5px; line-height: 1.7; color: #475569;">Textos autorais, código-fonte e interface são protegidos por direitos autorais. É permitido o compartilhamento de links para as páginas e exportação pessoal dos resultados simulados, vedada a cópia automatizada em massa do conteúdo editorial. A gratuidade integral do serviço é mantida por meio do Google AdSense.</p>
+      <p style="font-size: 13.5px; line-height: 1.7; color: #475569;">Textos autorais, código-fonte e interface são protegidos por direitos autorais. É permitido o compartilhamento de links para as páginas e exportação pessoal dos resultados simulados, vedada a cópia automatizada em massa do conteúdo editorial. A gratuidade integral do serviço é mantida por meio de publicidade programática (Monetag).</p>
     `
   },
   {
@@ -1061,14 +1061,14 @@ const legalPagesConfig = [
   },
   {
     slug: 'transparencia-adsense',
-    title: 'Transparência Google AdSense e Modelo de Sustentação | Brasil Calculadoras',
-    description: 'Entenda nosso modelo de sustentação através do Google AdSense, nossas políticas contra anúncios invasivos e o compromisso com a privacidade e gratuidade dos simuladores.',
-    heading: 'Transparência Google AdSense & Modelo Editorial',
+    title: 'Transparência de Publicidade e Modelo de Sustentação | Brasil Calculadoras',
+    description: 'Entenda nosso modelo de sustentação através de publicidade programática (Monetag), nossas políticas contra anúncios invasivos e o compromisso com a privacidade e gratuidade dos simuladores.',
+    heading: 'Transparência de Publicidade & Modelo Editorial',
     content: `
-      <p style="font-size: 14px; line-height: 1.7; color: #334155; margin-bottom: 20px;">No <strong>Brasil Calculadoras</strong>, todas as 175 calculadoras especializadas, os 21 hubs de categoria e os artigos completos do diretório editorial são mantidos 100% gratuitos sem paywall nem assinatura, financiados por publicidade programática qualificada do <strong>Google AdSense</strong>.</p>
+      <p style="font-size: 14px; line-height: 1.7; color: #334155; margin-bottom: 20px;">No <strong>Brasil Calculadoras</strong>, todas as 175 calculadoras especializadas, os 21 hubs de categoria e os artigos completos do diretório editorial são mantidos 100% gratuitos sem paywall nem assinatura, financiados por publicidade programática qualificada da <strong>Monetag</strong>.</p>
       <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">Diretrizes Inegociáveis de Experiência e Pureza</h2>
       <ul style="font-size: 13.5px; line-height: 1.75; color: #475569; margin-bottom: 16px; padding-left: 20px;">
-        <li><strong>ads.txt Exclusivo e Verificável:</strong> Nosso arquivo público <code>/ads.txt</code> autoriza exclusivamente nosso identificador oficial Google AdSense, garantindo transparência plena ao ecossistema publicitário.</li>
+        <li><strong>ads.txt Verificável:</strong> Nosso arquivo público <code>/ads.txt</code> declara os parceiros publicitários autorizados a veicular anúncios no portal, garantindo transparência plena ao ecossistema publicitário.</li>
         <li><strong>Zero Scripts Intrusivos:</strong> Proibimos terminantemente pop-ups, pop-unders, redirecionamentos forçados ou blocos que prejudiquem o preenchimento das calculadoras.</li>
         <li><strong>Independência Editorial:</strong> Resultados matemáticos e conteúdos educativos não são influenciados por anunciantes.</li>
       </ul>
@@ -1077,12 +1077,20 @@ const legalPagesConfig = [
   {
     slug: 'anunciantes',
     title: 'Mídia, Publicidade e Parcerias Comerciais | Brasil Calculadoras',
-    description: 'Conheça as oportunidades de mídia, veiculação programática via Google AdSense e parcerias institucionais no portal Brasil Calculadoras.',
+    description: 'Conheça as oportunidades de mídia, veiculação programática via Monetag e parcerias institucionais no portal Brasil Calculadoras.',
     heading: 'Mídia & Parcerias Institucionais',
     content: `
       <p style="font-size: 14px; line-height: 1.7; color: #334155; margin-bottom: 20px;">O <strong>Brasil Calculadoras</strong> conecta ferramentas utilitárias gratuitas e educação prática a milhares de cidadãos, profissionais liberais, estudantes e empresários em todo o Brasil interessados em finanças pessoais, direitos trabalhistas CLT/PJ, mercado imobiliário e saúde.</p>
-      <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">Veiculação Programática e Cooperação Técnica</h2>
-      <p style="font-size: 13.5px; line-height: 1.7; color: #475569; margin-bottom: 15px;">Toda veiculação comercial regular ocorre exclusivamente dentro dos espaços qualificados do inventário Google AdSense, respeitando métricas saudáveis de visibilidade e estabilidade visual (Core Web Vitals). Portais educativos e parceiros interessados em integração via API aberta podem consultar nossa documentação em <a href="/desenvolvedores" style="color: #1d4ed8; font-weight: 700;">/desenvolvedores</a> ou contatar nossa equipe pelo e-mail <strong>contato@brasilcalculadoras.com.br</strong>.</p>
+      <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">Audiência</h2>
+      <p style="font-size: 13.5px; line-height: 1.7; color: #475569; margin-bottom: 15px;">Nos últimos 3 meses, o portal acumulou mais de 140 mil exibições no Google e cerca de 1.400 cliques no último mês, com 71% do tráfego vindo de celular e audiência concentrada no Brasil. As páginas mais acessadas são as calculadoras trabalhistas e o simulador de financiamento de veículos — público com intenção de decisão financeira.</p>
+      <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">Formatos de Veiculação</h2>
+      <ul style="font-size: 13.5px; line-height: 1.75; color: #475569; margin-bottom: 16px; padding-left: 20px;">
+        <li><strong>Veiculação programática via Monetag:</strong> inventário de anúncios nas páginas de maior tráfego do portal.</li>
+        <li><strong>Recomendação patrocinada nas calculadoras:</strong> destaque de produtos e serviços relevantes dentro do contexto da ferramenta.</li>
+        <li><strong>Parcerias de conteúdo e guias:</strong> materiais educativos patrocinados na central Guias &amp; Artigos.</li>
+      </ul>
+      <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">Contato Comercial</h2>
+      <p style="font-size: 13.5px; line-height: 1.7; color: #475569; margin-bottom: 15px;">Valores sob consulta. Fale com nossa equipe pelo e-mail <strong>contato@brasilcalculadoras.com.br</strong> informando o formato de interesse e o período desejado. Portais educativos e parceiros interessados em integração via API aberta podem consultar nossa documentação em <a href="/desenvolvedores" style="color: #1d4ed8; font-weight: 700;">/desenvolvedores</a>.</p>
     `
   }
 ];

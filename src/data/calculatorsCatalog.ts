@@ -5014,7 +5014,7 @@ const RAW_DYNAMIC_METADATA: {
   {
     id: 'falta-injustificada',
     name: 'Calculadora de Faltas Injustificadas 2026: Tabela, DSR e Férias (CLT)',
-    description: 'Calcule o desconto de faltas injustificadas no salário (divisor 30), perda do DSR (Lei 605/49) e consulte a tabela do Art. 130 CLT de redução de férias.',
+    description: 'Descubra em segundos quanto desconta no seu salário por cada falta injustificada, quanto você perde de DSR e quantos dias de férias perde no ano — grátis, sem cadastro.',
     category: 'profissoes',
     icon: 'Calendar',
     tags: ['falta injustificada', 'desconto falta', 'dsr', 'salário', 'clt', 'férias', '13 salário', 'holerite'],

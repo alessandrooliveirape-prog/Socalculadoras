@@ -390,7 +390,7 @@ export const FINANCAS_TRABALHISTA_SEO: Record<string, CalcSeoDetail> = {
   },
   'falta-injustificada': {
     title: 'Calculadora de Faltas Injustificadas 2026: Tabela, DSR e Férias (CLT) | Brasil Calculadoras',
-    description: 'Calcule grátis o desconto de faltas injustificadas no salário (divisor 30), perda do DSR (Lei 605/49) e consulte a tabela oficial do Art. 130 da CLT de redução de férias.',
+    description: 'Descubra em segundos quanto desconta no seu salário por cada falta injustificada, quanto você perde de DSR e quantos dias de férias perde no ano — grátis, sem cadastro.',
     domainConcept: 'Uma única falta injustificada no trabalho gera um efeito financeiro maior do que a perda isolada de um dia de salário. Pela Lei Federal nº 605/1949 (Art. 6º), para fazer jus à remuneração do Descanso Semanal Remunerado (domingo e eventual feriado daquela semana), o empregado deve cumprir integralmente sua jornada semanal sem atrasos excessivos ou ausências sem motivo legal. Além do desconto duplo na folha mensal (o dia faltado + o DSR da semana), o acúmulo de faltas injustificadas ao longo de 12 meses reduz escalonadamente os 30 dias de férias segundo a tabela do Artigo 130 da CLT.',
     formulaText: 'Salário-Dia = Salário Bruto / 30 (Art. 64 CLT). Desconto em Folha = (Salário-Dia × Faltas no Mês) + (Salário-Dia × Semanas com Falta pelo DSR). A tabela de férias do Art. 130 da CLT reduz o descanso de 30 dias para 24 (6 a 14 faltas), 18 (15 a 23 faltas), 12 (24 a 32 faltas) ou 0 dias (acima de 32 faltas).',
     whenToUse: 'Use para conferir descontos por faltas e DSR no contracheque mensal ou consultar rapidamente na tabela do Art. 130 da CLT quantos dias de férias você mantém conforme o número de faltas acumuladas no período aquisitivo.',
