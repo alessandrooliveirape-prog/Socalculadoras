@@ -308,12 +308,20 @@ const homeHtml = `
     <section style="margin-bottom: 45px;">
       <h2 style="font-size: 20px; border-bottom: 2px solid #3b82f6; padding-bottom: 8px; width: fit-content; margin-bottom: 20px; font-weight: 800; color: #0f172a;">Categorias de Simuladores (21 Segmentos)</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
-        ${Object.entries(CATEGORY_MAP_RAW).map(([key, label]) => `
+        ${Object.entries(CATEGORY_MAP_RAW).map(([key, label]) => {
+          const topCatCalcs = CALCULATORS_CATALOG.filter(c => c.category === key).slice(0, 4);
+          return `
           <div style="border: 1px solid #e2e8f0; padding: 18px; border-radius: 16px; background: #fff;">
             <h3 style="margin-top: 0; font-size: 15px; font-weight: bold;"><a href="/${CATEGORY_KEY_TO_SLUG[key]}" style="color: #1d4ed8; text-decoration: none;">${escapeHtml(label)}</a></h3>
-            <p style="font-size: 12.5px; color: #64748b; line-height: 1.5; margin-bottom: 0;">${escapeHtml(CATEGORY_HOME_DESCRIPTIONS[key] || `Simuladores especializados de ${label.toLowerCase()}.`)}</p>
+            <p style="font-size: 12.5px; color: #64748b; line-height: 1.5; margin-bottom: 10px;">${escapeHtml(CATEGORY_HOME_DESCRIPTIONS[key] || `Simuladores especializados de ${label.toLowerCase()}.`)}</p>
+            ${topCatCalcs.length > 0 ? `
+              <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px;">
+                ${topCatCalcs.map(c => `<li><a href="/${c.id}" style="color: #1e40af; background: #eff6ff; padding: 3px 8px; border-radius: 6px; text-decoration: none; display: inline-block;">${escapeHtml(c.name)}</a></li>`).join('')}
+              </ul>
+            ` : ''}
           </div>
-        `).join('')}
+        `;
+        }).join('')}
       </div>
     </section>
 
@@ -323,7 +331,7 @@ const homeHtml = `
         Tomar decisões financeiras, trabalhistas ou patrimoniais no Brasil exige mais do que fórmulas genéricas importadas de planilhas estrangeiras. O holerite brasileiro segue fatiamento progressivo oficial para INSS e Imposto de Renda Retido na Fonte (IRRF), projeção do aviso prévio proporcional (Lei nº 12.506/2011), reflexos no Descanso Semanal Remunerado (DSR), regras próprias de amortização habitacional (SAC vs Tabela Price) e tributação diferenciada entre MEI, Simples Nacional (Anexos III e V pelo Fator R) e Lucro Presumido.
       </p>
       <p style="font-size: 14px; color: #334155; line-height: 1.7; margin-bottom: 14px;">
-        Cada uma das nossas 175 calculadoras distribuídas em 21 categorias temáticas passa por curadoria contínua para entregar resultados transparentes acompanhados de passo a passo prático, demonstração matemática da equação aplicada, exemplos numéricos reais e perguntas frequentes respondidas com linguagem clara e objetiva.
+        Cada uma das nossas ${CALCULATORS_CATALOG.length} calculadoras distribuídas em 21 categorias temáticas passa por curadoria contínua para entregar resultados transparentes acompanhados de passo a passo prático, demonstração matemática da equação aplicada, exemplos numéricos reais e perguntas frequentes respondidas com linguagem clara e objetiva.
       </p>
       <p style="font-size: 14px; color: #334155; line-height: 1.7; margin-bottom: 0;">
         Todos os cálculos inseridos no Brasil Calculadoras — sejam rendimentos financeiros, dados salariais, parcelas de financiamento de veículos e imóveis ou parâmetros nutricionais e clínicos — são executados integralmente no navegador do usuário sem envio ou armazenamento de dados pessoais em servidores externos.
@@ -488,7 +496,7 @@ Object.entries(CATEGORY_KEY_TO_SLUG).forEach(([catKey, slug]) => {
 });
 console.log('✅ Category Hubs pre-rendered!');
 
-function renderPrerenderForm(calc: any): string {
+function renderPrerenderForm(calc: any, seoData: any): string {
   const inputs = calc.inputs || [];
   const outputs = calc.outputs || [];
 
@@ -546,48 +554,72 @@ function renderPrerenderForm(calc: any): string {
     `;
   }
 
+  const previewSteps: string[] = Array.isArray(seoData?.stepByStep) ? seoData.stepByStep.slice(0, 3) : [];
+  const previewTags: string[] = Array.isArray(calc.tags) ? calc.tags.slice(0, 6) : [];
+
   return `
     <section style="background: #ffffff; border: 2px solid #2563eb; padding: 25px; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 35px;">
-      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 18px;">
         <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="background: #eff6ff; color: #2563eb; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;">Simulador Oficial</span>
-          <span style="color: #64748b; font-size: 13px;">Insira os parâmetros para obter o relatório completo</span>
+          <span style="background: #eff6ff; color: #2563eb; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;">Simulador Interativo</span>
+          <span style="color: #334155; font-size: 13px; font-weight: 600;">${escapeHtml(calc.name)}</span>
         </div>
-        <span style="color: #10b981; font-size: 12px; font-weight: 600;">Parâmetros Oficiais 2026</span>
+        <span style="color: #10b981; font-size: 12px; font-weight: 600;">Processamento Local 2026</span>
       </div>
 
-      <form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 20px;">
-        <div>
-          <label style="display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px;">Valor Base / Referência</label>
-          <input type="text" placeholder="Ex: R$ 3.500,00" value="R$ 3.500,00" readonly style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #1e293b; box-sizing: border-box;" />
-        </div>
-        <div>
-          <label style="display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px;">Prazo / Período de Referência</label>
-          <input type="text" placeholder="Ex: 12 meses" value="12 meses" readonly style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #1e293b; box-sizing: border-box;" />
-        </div>
-        <div>
-          <label style="display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px;">Modalidade / Regra</label>
-          <input type="text" placeholder="Padrão Vigente 2026" value="Padrão Vigente 2026" readonly style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #1e293b; box-sizing: border-box;" />
-        </div>
-      </form>
+      <p style="font-size: 13.5px; color: #475569; line-height: 1.6; margin: 0 0 14px;">${escapeHtml(calc.description)}</p>
 
-      <div style="display: flex; gap: 12px; align-items: center; justify-content: flex-start; margin-top: 10px;">
-        <button type="button" style="background: #2563eb; color: #ffffff; border: none; padding: 12px 28px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;">
-          Calcular Agora
-        </button>
-        <span style="font-size: 12px; color: #64748b;">(Atualizado com as regras oficiais de 2026)</span>
-      </div>
+      ${previewSteps.length > 0 ? `
+        <ol style="padding-left: 20px; margin: 0 0 16px; color: #334155; font-size: 13px; line-height: 1.65;">
+          ${previewSteps.map(s => `<li style="margin-bottom: 6px;">${escapeHtml(s)}</li>`).join('')}
+        </ol>
+      ` : ''}
+
+      ${previewTags.length > 0 ? `
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+          ${previewTags.map(tag => `<span style="background: #f1f5f9; color: #334155; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;">#${escapeHtml(tag)}</span>`).join('')}
+        </div>
+      ` : ''}
     </section>
   `;
 }
 
-// 3. Pre-render All 175 Calculators
-CALCULATORS_CATALOG.forEach(calc => {
+// 3. Pre-render All Calculators
+CALCULATORS_CATALOG.forEach((calc, globalIdx) => {
   const seoData = getSeoContentForCalculator(calc);
   const canonicalUrl = `https://www.brasilcalculadoras.com.br/${calc.id}`;
   const catLabel = CATEGORY_MAP_RAW[calc.category] || calc.category;
   const catSlug = CATEGORY_KEY_TO_SLUG[calc.category] || '';
   const relatedGuides = getRelatedGuidesForCalculator(calc.id, calc.category);
+
+  // Deterministic ring window of up to 8 sibling calculators in the same category
+  // Ensures every calculator in the catalog receives multiple contextual internal links
+  const catCalcs = CALCULATORS_CATALOG.filter(c => c.category === calc.category);
+  const currentCatIdx = catCalcs.findIndex(c => c.id === calc.id);
+  const siblingCalcs: typeof CALCULATORS_CATALOG = [];
+  if (catCalcs.length > 1 && currentCatIdx >= 0) {
+    const maxSiblings = Math.min(8, catCalcs.length - 1);
+    for (let offset = 1; offset <= maxSiblings; offset++) {
+      const candidate = catCalcs[(currentCatIdx + offset) % catCalcs.length];
+      if (candidate && candidate.id !== calc.id) {
+        siblingCalcs.push(candidate);
+      }
+    }
+  }
+
+  // Deterministic cross-category complementary calculators (4 links)
+  const otherCatCalcs = CALCULATORS_CATALOG.filter(c => c.category !== calc.category);
+  const complementaryCalcs: typeof CALCULATORS_CATALOG = [];
+  const seenComp = new Set<string>();
+  if (otherCatCalcs.length > 0) {
+    for (let offset = 0; offset < 4; offset++) {
+      const candidate = otherCatCalcs[(globalIdx * 7 + offset * 13) % otherCatCalcs.length];
+      if (candidate && !seenComp.has(candidate.id)) {
+        seenComp.add(candidate.id);
+        complementaryCalcs.push(candidate);
+      }
+    }
+  }
 
   const webAppSchema = {
     "@context": "https://schema.org",
@@ -643,7 +675,7 @@ CALCULATORS_CATALOG.forEach(calc => {
         <p style="color: #475569; font-size: 14px; line-height: 1.65; margin-bottom: 0;">${escapeHtml(calc.description)}</p>
       </section>
 
-      ${renderPrerenderForm(calc)}
+      ${renderPrerenderForm(calc, seoData)}
 
       <article style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 30px; margin-bottom: 35px;">
         <section style="margin-bottom: 24px;">
@@ -743,6 +775,41 @@ CALCULATORS_CATALOG.forEach(calc => {
           </section>
         ` : ''}
       </article>
+
+      ${siblingCalcs.length > 0 ? `
+        <nav aria-label="Calculadoras relacionadas em ${escapeHtml(catLabel)}" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; margin-bottom: 24px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px;">
+            <h2 style="font-size: 17px; color: #0f172a; margin: 0; font-weight: 800;">Outras Calculadoras de ${escapeHtml(catLabel)}</h2>
+            <a href="/${catSlug}" style="font-size: 12.5px; color: #1d4ed8; font-weight: 700; text-decoration: none;">Ver toda a categoria &rarr;</a>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;">
+            ${siblingCalcs.map(rc => `
+              <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; background: #f8fafc;">
+                <h3 style="margin: 0 0 6px; font-size: 14px; font-weight: 700;">
+                  <a href="/${rc.id}" style="color: #1d4ed8; text-decoration: none;">${escapeHtml(rc.name)}</a>
+                </h3>
+                <p style="margin: 0; font-size: 12px; color: #475569; line-height: 1.5;">${escapeHtml(rc.description)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </nav>
+      ` : ''}
+
+      ${complementaryCalcs.length > 0 ? `
+        <nav aria-label="Ferramentas complementares" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 18px; padding: 22px; margin-bottom: 24px;">
+          <h2 style="font-size: 16px; color: #0f172a; margin: 0 0 14px; font-weight: 800;">Ferramentas Complementares do Portal</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
+            ${complementaryCalcs.map(rc => `
+              <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px;">
+                <h3 style="margin: 0 0 4px; font-size: 13.5px; font-weight: 700;">
+                  <a href="/${rc.id}" style="color: #1d4ed8; text-decoration: none;">${escapeHtml(rc.name)}</a>
+                </h3>
+                <p style="margin: 0; font-size: 11.5px; color: #64748b; line-height: 1.45;">${escapeHtml(rc.description)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </nav>
+      ` : ''}
     </main>
     ${sharedFooterHtml}
   `;
@@ -769,7 +836,7 @@ CALCULATORS_CATALOG.forEach(calc => {
   fs.writeFileSync(path.join(calcDir, 'index.html'), rendered, 'utf8');
   fs.writeFileSync(path.join(distPath, `${calc.id}.html`), rendered, 'utf8');
 });
-console.log('✅ All 175 Calculators pre-rendered!');
+console.log(`✅ All ${CALCULATORS_CATALOG.length} Calculators pre-rendered!`);
 
 // 4. Pre-render Guides Hub (/guias) and Editorial Articles (/guias/:slug)
 const guidesHubTitle = 'Guias Educativos, Manuais Técnicos & Tutoriais | Brasil Calculadoras';
@@ -805,7 +872,7 @@ const guidesHubHtml = `
     <section style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px; margin-bottom: 30px;">
       <h1 style="font-size: 28px; color: #0f172a; margin-top: 0; margin-bottom: 12px; font-weight: 900;">Guias Práticos, Metodologia &amp; Artigos Educativos</h1>
       <p style="font-size: 14.5px; color: #475569; line-height: 1.7; margin: 0;">
-        Os guias aprofundados do <strong>Brasil Calculadoras</strong> detalham a legislação trabalhista vigente, fórmulas financeiras, equações biométricas e técnicas matemáticas aplicadas que fundamentam nossas 175 ferramentas. Cada publicação recebe revisão contínua com exemplos numéricos práticos e links diretos para os simuladores interativos correspondentes.
+        Os guias aprofundados do <strong>Brasil Calculadoras</strong> detalham a legislação trabalhista vigente, fórmulas financeiras, equações biométricas e técnicas matemáticas aplicadas que fundamentam nossas ${CALCULATORS_CATALOG.length} ferramentas. Cada publicação recebe revisão contínua com exemplos numéricos práticos e links diretos para os simuladores interativos correspondentes.
       </p>
     </section>
 
@@ -1065,7 +1132,7 @@ const legalPagesConfig = [
     description: 'Entenda nosso modelo de sustentação através de publicidade programática (Monetag), nossas políticas contra anúncios invasivos e o compromisso com a privacidade e gratuidade dos simuladores.',
     heading: 'Transparência de Publicidade & Modelo Editorial',
     content: `
-      <p style="font-size: 14px; line-height: 1.7; color: #334155; margin-bottom: 20px;">No <strong>Brasil Calculadoras</strong>, todas as 175 calculadoras especializadas, os 21 hubs de categoria e os artigos completos do diretório editorial são mantidos 100% gratuitos sem paywall nem assinatura, financiados por publicidade programática qualificada da <strong>Monetag</strong>.</p>
+      <p style="font-size: 14px; line-height: 1.7; color: #334155; margin-bottom: 20px;">No <strong>Brasil Calculadoras</strong>, todas as ${CALCULATORS_CATALOG.length} calculadoras especializadas, os 21 hubs de categoria e os artigos completos do diretório editorial são mantidos 100% gratuitos sem paywall nem assinatura, financiados por publicidade programática qualificada da <strong>Monetag</strong>.</p>
       <h2 style="font-size: 18px; color: #0f172a; margin-top: 25px; margin-bottom: 10px;">Diretrizes Inegociáveis de Experiência e Pureza</h2>
       <ul style="font-size: 13.5px; line-height: 1.75; color: #475569; margin-bottom: 16px; padding-left: 20px;">
         <li><strong>ads.txt Verificável:</strong> Nosso arquivo público <code>/ads.txt</code> declara os parceiros publicitários autorizados a veicular anúncios no portal, garantindo transparência plena ao ecossistema publicitário.</li>

@@ -585,7 +585,7 @@ export const GUIDES_ARTICLES: GuideArticle[] = [
         description: 'Calcule seu Índice de Massa Corporal e compare sua faixa de classificação OMS.'
       },
       {
-        id: 'distribuição-macronutrientes',
+        id: 'distribuicao-macronutrientes',
         name: 'Divisão de Macros (Dietas)',
         description: 'Converta sua meta calórica diária em gramas exatas de proteínas, carboidratos e gorduras.'
       },

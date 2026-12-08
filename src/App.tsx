@@ -146,9 +146,18 @@ const CANONICAL_LEGAL_SLUGS = [
 
 const LOTTERY_CONTEST_PATTERN = /(concurso|resultado|sorteio|loteria|mega-sena|lotofacil|quina|lotomania|timemania|dupla-sena|federal|dia-de-sorte|super-sete|mais-milionaria)[-/]\d+/i;
 
+function safeDecodePath(p: string): string {
+  try {
+    return decodeURIComponent(p || '');
+  } catch {
+    return p || '';
+  }
+}
+
 export function shouldNoIndexRoute(pathname: string, search: string): boolean {
-  const cleanPath = (pathname || '').replace(/^\//, '').replace(/\/$/, '');
-  if (LOTTERY_CONTEST_PATTERN.test(pathname)) return true;
+  const decodedPath = safeDecodePath(pathname);
+  const cleanPath = decodedPath.replace(/^\//, '').replace(/\/$/, '');
+  if (LOTTERY_CONTEST_PATTERN.test(decodedPath)) return true;
   if (search && /[?&](q|admin|utm_|ref|page|sort|filter)=/i.test(search)) return true;
   if (cleanPath === '') return false; // Home is indexable
   if (cleanPath === 'api' || cleanPath === 'quimica-fizica-ciencia') return true; // Non-canonical aliases
@@ -168,7 +177,7 @@ export default function App() {
   const [location, setLocation] = useLocation();
   const [activeCalculator, setActiveCalculator] = useState<CalculatorId>(() => {
     try {
-      const path = window.location.pathname.replace(/^\//, '');
+      const path = safeDecodePath(window.location.pathname).replace(/^\//, '').replace(/\/$/, '');
       const matched = CALCULATORS_CATALOG.find(c => c.id === path);
       return matched ? matched.id : 'juros-compostos';
     } catch {
@@ -177,7 +186,7 @@ export default function App() {
   });
   const [activeCategory, setActiveCategory] = useState<CalculatorCategory>(() => {
     try {
-      const path = window.location.pathname.replace(/^\//, '');
+      const path = safeDecodePath(window.location.pathname).replace(/^\//, '').replace(/\/$/, '');
       if (CATEGORY_SLUG_MAP[path]) return CATEGORY_SLUG_MAP[path];
       const matched = CALCULATORS_CATALOG.find(c => c.id === path);
       return matched ? matched.category : 'todos';
@@ -187,7 +196,7 @@ export default function App() {
   });
   const [activeCategoryHub, setActiveCategoryHub] = useState<string | null>(() => {
     try {
-      const path = window.location.pathname.replace(/^\//, '');
+      const path = safeDecodePath(window.location.pathname).replace(/^\//, '').replace(/\/$/, '');
       return CATEGORY_SLUG_MAP[path] || null;
     } catch {
       return null;
@@ -290,7 +299,7 @@ export default function App() {
       }
     }
 
-    const path = location.replace(/^\//, '').replace(/\/$/, '');
+    const path = safeDecodePath(location).replace(/^\//, '').replace(/\/$/, '');
     if (path) {
       if (
         ['politica-de-privacidade', 'termos-de-uso', 'sobre', 'contato', 'cookies', 'transparencia-adsense', 'anunciantes', 'desenvolvedores', 'api', 'guias'].includes(path) ||
@@ -508,7 +517,7 @@ export default function App() {
       const legalTitles: Record<string, { title: string; desc: string }> = {
         '/politica-de-privacidade': {
           title: 'Política de Privacidade | Brasil Calculadoras',
-          desc: 'Confira nossa Política de Privacidade. Saiba como seus dados são protegidos e como utilizamos cookies em conformidade com a LGPD e o Google AdSense.'
+          desc: 'Confira nossa Política de Privacidade. Saiba como seus dados são protegidos e como utilizamos cookies em conformidade com a LGPD e nossos parceiros de publicidade.'
         },
         '/termos-de-uso': {
           title: 'Termos e Condições de Uso | Brasil Calculadoras',
@@ -524,15 +533,15 @@ export default function App() {
         },
         '/cookies': {
           title: 'Política de Cookies e Publicidade (LGPD) | Brasil Calculadoras',
-          desc: 'Saiba como o Brasil Calculadoras utiliza cookies técnicos, analíticos (GA4) e publicitários (Google AdSense) em conformidade com a LGPD.'
+          desc: 'Saiba como o Brasil Calculadoras utiliza cookies técnicos, analíticos (GA4) e publicitários (Monetag) em conformidade com a LGPD.'
         },
         '/transparencia-adsense': {
-          title: 'Transparência Google AdSense e Modelo de Sustentação | Brasil Calculadoras',
-          desc: 'Entenda nosso modelo de sustentação através do Google AdSense, nossas diretrizes de anúncios não-intrusivos e o compromisso com a gratuidade dos simuladores.'
+          title: 'Transparência de Publicidade e Modelo de Sustentação | Brasil Calculadoras',
+          desc: 'Entenda nosso modelo de sustentação através de publicidade programática (Monetag), nossas políticas contra anúncios invasivos e o compromisso com a privacidade e gratuidade dos simuladores.'
         },
         '/anunciantes': {
           title: 'Mídia, Publicidade e Parcerias Comerciais | Brasil Calculadoras',
-          desc: 'Conheça as oportunidades de mídia, veiculação programática via Google AdSense e parcerias institucionais no portal Brasil Calculadoras.'
+          desc: 'Conheça as oportunidades de mídia, veiculação programática via Monetag e parcerias institucionais no portal Brasil Calculadoras.'
         },
         '/desenvolvedores': {
           title: 'API Pública & Ferramentas para Desenvolvedores | Brasil Calculadoras',

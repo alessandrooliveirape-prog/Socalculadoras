@@ -3876,83 +3876,6 @@ const RAW_DYNAMIC_METADATA: {
   ]
 },
 {
-  "id": "energia-eletrica",
-  "name": "Consumo Elétrico Comparado",
-  "description": "Determine o custo de operação de eletrodomésticos cruzando Watts e tarifa contratual local.",
-  "category": "utilitarios",
-  "icon": "Wrench",
-  "tags": [
-    "energia",
-    "chuveiro",
-    "kwh",
-    "eletrodomésticos",
-    "conta"
-  ],
-  "type": "util_energia_comp",
-  "inputs": [
-    {
-      "id": "potencia_a",
-      "label": "Potência Aparelho A",
-      "def": 2000,
-      "type": "number",
-      "suff": "Watts"
-    },
-    {
-      "id": "horas_a",
-      "label": "Tempo de Uso Diário A",
-      "def": 8,
-      "type": "number",
-      "suff": "horas"
-    },
-    {
-      "id": "potencia_b",
-      "label": "Potência Aparelho B (Ex: Inverter)",
-      "def": 1200,
-      "type": "number",
-      "suff": "Watts"
-    },
-    {
-      "id": "horas_b",
-      "label": "Tempo de Uso Diário B",
-      "def": 8,
-      "type": "number",
-      "suff": "horas"
-    },
-    {
-      "id": "tarifa",
-      "label": "Tarifa de Energia local",
-      "def": 0.95,
-      "type": "number",
-      "pref": "R$",
-      "suff": "/kWh"
-    }
-  ],
-  "outputs": [
-    {
-      "id": "economia_mensal",
-      "label": "Economia Mensal Gerada",
-      "pref": "R$",
-      "isPrimary": true
-    },
-    {
-      "id": "custo_a",
-      "label": "Custo Mensal do Aparelho A",
-      "pref": "R$"
-    },
-    {
-      "id": "custo_b",
-      "label": "Custo Mensal do Aparelho B",
-      "pref": "R$"
-    }
-  ],
-  "faq": [
-    {
-      "q": "Como o cálculo é realizado?",
-      "a": "Consumo mensal em kWh = (Watts * Horas/dia * 30) / 1000. O custo é o Consumo em kWh multiplicado pela tarifa do seu estado."
-    }
-  ]
-},
-{
   "id": "ar-condicionado",
   "name": "Ar Condicionado ideal (BTUs)",
   "description": "Calcule o dimensionamento térmico e BTUs recomendados para climatização de aposentos.",
@@ -4000,77 +3923,6 @@ const RAW_DYNAMIC_METADATA: {
     {
       "q": "Qual a regra básica de BTUs?",
       "a": "Usa-se 600 BTUs por metro quadrado para ambientes comuns. Se houver incidência de sol forte ou muitas pessoas/aparelhos, usa-se de 800 BTUs."
-    }
-  ]
-},
-{
-  "id": "quantidade-tinta",
-  "name": "Cálculo de Latas de Tinta",
-  "description": "Identifique a quantidade de latas exigidas para pintura de áreas prediais quadrangulares.",
-  "category": "utilitarios",
-  "icon": "Wrench",
-  "tags": [
-    "tinta",
-    "obra",
-    "reforma",
-    "pintura",
-    "parede"
-  ],
-  "type": "util_tinta_m2",
-  "inputs": [
-    {
-      "id": "largura_parede",
-      "label": "Largura Total das Paredes",
-      "def": 4,
-      "type": "number",
-      "suff": "metros"
-    },
-    {
-      "id": "altura_parede",
-      "label": "Altura da Parede (Pé Direito)",
-      "def": 2.8,
-      "type": "number",
-      "suff": "metros"
-    },
-    {
-      "id": "janelas",
-      "label": "Quantidade de Janelas no Ambiente",
-      "def": 1,
-      "type": "number",
-      "suff": "un."
-    },
-    {
-      "id": "portas",
-      "label": "Quantidade de Portas no Ambiente",
-      "def": 1,
-      "type": "number",
-      "suff": "un."
-    },
-    {
-      "id": "rendimento_litro",
-      "label": "Rendimento de Referência da Tinta",
-      "def": 10,
-      "type": "number",
-      "suff": "m²/L"
-    }
-  ],
-  "outputs": [
-    {
-      "id": "litros_necessarios",
-      "label": "Volume Total de Tinta (2 demãos)",
-      "suff": " Litros",
-      "isPrimary": true
-    },
-    {
-      "id": "area_liquida",
-      "label": "Área Efetiva de Pintura",
-      "suff": " m²"
-    }
-  ],
-  "faq": [
-    {
-      "q": "Por que deduzir portas e janelas?",
-      "a": "Reduz o volume de compra necessário evitando desperdício de tintas. Uma janela média ocupa 2.0 m² e uma porta padrão ocupa 1.6 m²."
     }
   ]
 },
@@ -4156,73 +4008,6 @@ const RAW_DYNAMIC_METADATA: {
   ]
 },
 {
-  "id": "churrasco-festa",
-  "name": "Churrasco Evento Ingredientes",
-  "description": "Estime as porções alimentares de carne e bebidas ideais por convidado para evitar desperdício em festas.",
-  "category": "utilitarios",
-  "icon": "Wrench",
-  "tags": [
-    "churrasco",
-    "carne",
-    "bebida",
-    "festa",
-    "cerveja"
-  ],
-  "type": "util_buffet",
-  "inputs": [
-    {
-      "id": "adultos",
-      "label": "Quantidade de Convidados Adultos",
-      "def": 20,
-      "type": "number",
-      "suff": "pessoas"
-    },
-    {
-      "id": "criancas",
-      "label": "Quantidade de Convidados Crianças",
-      "def": 10,
-      "type": "number",
-      "suff": "crianças"
-    },
-    {
-      "id": "duracao",
-      "label": "Duração do Evento / Festa",
-      "def": 4,
-      "type": "number",
-      "suff": "horas"
-    }
-  ],
-  "outputs": [
-    {
-      "id": "salgados_total",
-      "label": "Total de Salgadinhos (Buffet)",
-      "suff": " centos/un",
-      "isPrimary": true
-    },
-    {
-      "id": "doces_total",
-      "label": "Total de Docinhos Necessários",
-      "suff": " unidades"
-    },
-    {
-      "id": "refrigerante_litros",
-      "label": "Refrigerante / Bebidas não alcoólicas",
-      "suff": " Litros"
-    },
-    {
-      "id": "bolo_kg",
-      "label": "Peso Recomendado de Bolo",
-      "suff": " kg"
-    }
-  ],
-  "faq": [
-    {
-      "q": "Como mensurar quantidade de buffet?",
-      "a": "Geralmente calcula-se 12 salgados pequenos e 4 docinhos por adulto e metade disso por criança para comemorações de 4 horas."
-    }
-  ]
-},
-{
   "id": "alimentos-congelados",
   "name": "Prazo Freezer Descongelamento",
   "description": "Saiba o tempo permitido de armazenamento e retenção de frescor nutritivo no freezer comercial.",
@@ -4289,58 +4074,6 @@ const RAW_DYNAMIC_METADATA: {
     {
       "q": "O congelamento mata bactérias?",
       "a": "Não, o congelamento a -18°C paralisa a atividade bacteriana e enzimática retardando a deterioração dos alimentos, mantendo-os seguros por meses."
-    }
-  ]
-},
-{
-  "id": "espacador-azulejo",
-  "name": "Quantidade Pisos & Azulejos",
-  "description": "Identifique as dimensões e número de revestimentos necessários para pavimentação.",
-  "category": "utilitarios",
-  "icon": "Wrench",
-  "tags": [
-    "pisos",
-    "azulejos",
-    "construção",
-    "obra",
-    "reforma"
-  ],
-  "type": "util_rejunte",
-  "inputs": [
-    {
-      "id": "area_m2",
-      "label": "Área Total a ser Revestida",
-      "def": 25,
-      "type": "number",
-      "suff": "m²"
-    },
-    {
-      "id": "piso_largo",
-      "label": "Largura do Piso / Porcelanato",
-      "def": 60,
-      "type": "number",
-      "suff": "cm"
-    },
-    {
-      "id": "piso_alto",
-      "label": "Comprimento do Piso / Peça",
-      "def": 60,
-      "type": "number",
-      "suff": "cm"
-    }
-  ],
-  "outputs": [
-    {
-      "id": "espacadores_total",
-      "label": "Total de Espaçadores a Comprar",
-      "suff": " unidades",
-      "isPrimary": true
-    }
-  ],
-  "faq": [
-    {
-      "q": "Quantos espaçadores usar por peça?",
-      "a": "Usualmente aplicam-se de 4 a 8 espaçadores tipo cruzeta por peça de porcelanato ou revestimento cerâmico para garantir uniformidade nas juntas."
     }
   ]
 },
@@ -5164,25 +4897,6 @@ const RAW_DYNAMIC_METADATA: {
 
   // ==================== SAUDE (9 additional) ====================
   {
-    id: 'consumo-agua-ideal',
-    name: 'Consumo Diário de Água',
-    description: 'Estime a cota hídrica diária ideal recomendada com base na massa corporal corporal.',
-    category: 'saude',
-    icon: 'HeartPulse',
-    tags: ['água', 'saúde', 'hidratação', 'dieta'],
-    type: 'multiply',
-    inputs: [
-      { id: 'peso', label: 'Peso Corporal Atual', def: 70, type: 'number', suff: 'Kg' }
-    ],
-    outputs: [
-      { id: 'agua_litros', label: 'Volume Recomendado de Água', suff: 'Litros', isPrimary: true },
-      { id: 'agua_copos', label: 'Conversão Equivalente em Copos', suff: 'copos de 250ml' }
-    ],
-    faq: [
-      { q: 'Qual a recomendação médica mínima?', a: 'Usualmente calcula-se 35 a 40ml de água por quilo do indivíduo por dia para garantir a regulação metabólica corpórea.' }
-    ]
-  },
-  {
     id: 'percentual-gordura-corp',
     name: 'Percentual de Gordura Estimado',
     description: 'Obtenha estimativas da constituição corporal cruzando dados de circunferências do corpo.',
@@ -5262,26 +4976,6 @@ const RAW_DYNAMIC_METADATA: {
     ]
   },
   {
-    id: 'calorias-atividades-fisicas',
-    name: 'Gasto Calórico por Atividade',
-    description: 'Estime a perda energética média após realizar sessões prolongadas de atividades de exercícios.',
-    category: 'saude',
-    icon: 'Activity',
-    tags: ['atividade', 'exercício', 'esporte', 'calorias', 'nado', 'corrida'],
-    type: 'multiply',
-    inputs: [
-      { id: 'peso', label: 'Peso Corporal do Atleta', def: 70, type: 'number', suff: 'Kg' },
-      { id: 'duracao', label: 'Duração da Sessão de Treino', def: 60, type: 'number', suff: 'minutos' }
-    ],
-    outputs: [
-      { id: 'gasto_corrida', label: 'Gasto Estimado em Corrida Rápida', suff: 'kcal', isPrimary: true },
-      { id: 'gasto_ciclismo', label: 'Gasto Estimado em Pedalada', suff: 'kcal' }
-    ],
-    faq: [
-      { q: 'Como é mensurado esse cálculo?', a: 'Cruza o equivalente metabólico da tarefa (MET) com a massa e tempo praticado.' }
-    ]
-  },
-  {
     id: 'peso-ideal-corp-raciol',
     name: 'Proporção Corporal Recomendada',
     description: 'Calcule faixas nominais ideais de peso saudável associados aos limites de seu perfil biométrico.',
@@ -5301,7 +4995,7 @@ const RAW_DYNAMIC_METADATA: {
     ]
   },
   {
-    id: 'distribuição-macronutrientes',
+    id: 'distribuicao-macronutrientes',
     name: 'Divisão de Macros (Dietas)',
     description: 'Planeje sua ingestão de macronutrientes balanceada baseada em metas de consumo nutricional diário.',
     category: 'saude',
@@ -5416,25 +5110,6 @@ const RAW_DYNAMIC_METADATA: {
     ],
     faq: [
       { q: 'Devo reajustar para impostos?', a: 'Sim, para prever emissões de notas MEI ou Simples Nacional que representem faturamento real.' }
-    ]
-  },
-  {
-    id: 'frete-autonomo',
-    name: 'Estimativa de Frete de Carga',
-    description: 'Calcule o frete de caminhões com base na distância percorrida, desgaste de pneus e pedágio.',
-    category: 'profissoes',
-    icon: 'Briefcase',
-    tags: ['frete', 'caminhão', 'diesel', 'logística', 'estrada'],
-    type: 'multiply',
-    inputs: [
-      { id: 'km_dist', label: 'Distância Percorrida de Viagem', def: 350, type: 'number', suff: 'Km' },
-      { id: 'valor_km', label: 'Taxa Cobrada por Km Rodado', def: 4.5, type: 'number', pref: 'R$' }
-    ],
-    outputs: [
-      { id: 'total_frete', label: 'Valor Cobrado do Frete', pref: 'R$', isPrimary: true }
-    ],
-    faq: [
-      { q: 'O combustível deve entrar na conta?', a: 'O gasto com óleo diesel e pedágios federais são as principais variáveis para definir a margem de lucro por quilometragem percorrida.' }
     ]
   },
   {
@@ -6357,64 +6032,6 @@ const RAW_DYNAMIC_METADATA: {
     ]
   },
   {
-    "id": "calculadora-de-seguro-desemprego",
-    "name": "Calculadora Seguro Desemprego",
-    "description": "Descubra o valor e a quantidade de parcelas que você tem direito ao dar entrada no Seguro Desemprego.",
-    "category": "profissoes",
-    "icon": "ShieldCheck",
-    "tags": ["seguro desemprego", "desemprego", "demissão", "parcelas", "benefício", "trabalhador"],
-    "type": "trab_seguro_desemprego",
-    "inputs": [
-      {
-        "id": "media_salarios",
-        "label": "Média dos Últimos 3 Salários (R$)",
-        "def": 2500,
-        "type": "number",
-        "pref": "R$"
-      },
-      {
-        "id": "meses_trabalhados",
-        "label": "Meses Trabalhados no Último Emprego",
-        "def": 18,
-        "type": "number"
-      },
-      {
-        "id": "solicitacoes",
-        "label": "Quantas vezes já solicitou o seguro?",
-        "def": 1,
-        "type": "number"
-      }
-    ],
-    "outputs": [
-      {
-        "id": "valor_parcela",
-        "label": "Valor Estimado da Parcela",
-        "pref": "R$ ",
-        "isPrimary": true
-      },
-      {
-        "id": "qtd_parcelas",
-        "label": "Quantidade de Parcelas",
-        "suff": " parcelas"
-      },
-      {
-        "id": "valor_total",
-        "label": "Valor Total a Receber",
-        "pref": "R$ "
-      }
-    ],
-    "faq": [
-      {
-        "q": "Como a média salarial influencia a parcela?",
-        "a": "O governo usa a média dos seus últimos três salários registrados na carteira antes da demissão para enquadrá-lo em uma das três faixas de pagamento (sempre respeitando o teto máximo e o piso do salário mínimo)."
-      },
-      {
-        "q": "Quantas parcelas eu vou receber?",
-        "a": "A quantidade varia de 3 a 5 parcelas dependendo do tempo de vínculo empregatício e de quantas vezes você já solicitou o benefício ao longo da vida profissional."
-      }
-    ]
-  },
-  {
     "id": "calculadora-idade-gestacional",
     "name": "Calculadora Idade Gestacional",
     "description": "Calcule com precisão de semanas e dias o seu tempo de gravidez e a data provável do parto.",
@@ -6464,112 +6081,6 @@ const RAW_DYNAMIC_METADATA: {
     ]
   },
   {
-    "id": "consumo-de-combustivel-kml",
-    "name": "Calculadora de Combustível",
-    "description": "Estime o gasto exato e a quantidade de litros necessários para sua viagem considerando a autonomia do veículo.",
-    "category": "veiculos",
-    "icon": "Fuel",
-    "tags": ["combustível", "gasolina", "etanol", "viagem", "consumo", "carro", "km/l", "gasto"],
-    "type": "vei_consumo_combustivel",
-    "inputs": [
-      {
-        "id": "distancia",
-        "label": "Distância da Viagem (km)",
-        "def": 250,
-        "type": "number"
-      },
-      {
-        "id": "consumo",
-        "label": "Autonomia / Consumo do Veículo (km/L)",
-        "def": 11,
-        "type": "number"
-      },
-      {
-        "id": "preco_litro",
-        "label": "Preço do Combustível (R$/L)",
-        "def": 5.85,
-        "type": "number",
-        "pref": "R$"
-      }
-    ],
-    "outputs": [
-      {
-        "id": "custo_viagem",
-        "label": "Custo Estimado da Viagem",
-        "pref": "R$ ",
-        "isPrimary": true
-      },
-      {
-        "id": "litros_gastos",
-        "label": "Combustível Necessário",
-        "suff": " Litros"
-      },
-      {
-        "id": "custo_por_km",
-        "label": "Custo por Quilômetro Rodado",
-        "pref": "R$ "
-      }
-    ],
-    "faq": [
-      {
-        "q": "O ar-condicionado altera o consumo?",
-        "a": "Sim, trafegar com ar-condicionado ligado pode reduzir a autonomia do veículo em cerca de 10% a 20%, aumentando o custo final da viagem."
-      },
-      {
-        "q": "O que afeta a autonomia real do carro na estrada?",
-        "a": "A autonomia é altamente influenciada por excesso de peso (muita bagagem/passageiros), pneus descalibrados e forma de condução (acelerações bruscas)."
-      }
-    ]
-  },
-  {
-    "id": "calculadora-de-ipva",
-    "name": "Calculadora de IPVA Anual",
-    "description": "Saiba o valor do imposto automotivo (IPVA) cruzando a alíquota do seu estado com o valor venal do carro.",
-    "category": "veiculos",
-    "icon": "Car",
-    "tags": ["ipva", "imposto", "carro", "moto", "veículo", "tabela fipe"],
-    "type": "vei_ipva_calc",
-    "inputs": [
-      {
-        "id": "valor_fipe",
-        "label": "Valor do Veículo na Tabela FIPE (R$)",
-        "def": 65000,
-        "type": "number",
-        "pref": "R$"
-      },
-      {
-        "id": "aliquota",
-        "label": "Alíquota do IPVA do seu Estado (%)",
-        "def": 4.0,
-        "type": "number",
-        "suff": "%"
-      }
-    ],
-    "outputs": [
-      {
-        "id": "valor_ipva",
-        "label": "Valor Total do IPVA",
-        "pref": "R$ ",
-        "isPrimary": true
-      },
-      {
-        "id": "parcela_ipva",
-        "label": "Se parcelado (3x sem juros)",
-        "pref": "3x de R$ "
-      }
-    ],
-    "faq": [
-      {
-        "q": "De onde vem a alíquota do IPVA?",
-        "a": "As Secretarias da Fazenda de cada estado brasileiro definem a alíquota anualmente. A taxa varia, em média, de 2% a 4% do valor venal para carros de passeio."
-      },
-      {
-        "q": "O valor da Tabela FIPE oscila?",
-        "a": "Sim. O governo costuma travar e utilizar o valor venal (FIPE) avaliado no mês de setembro do ano imediatamente anterior à cobrança do imposto para estabelecer a base de cálculo."
-      }
-    ]
-  },
-  {
     "id": "simulador-inss-salario",
     "name": "Simulador de Desconto INSS 2026",
     "description": "Calcule o valor exato do desconto previdenciário (INSS) sobre o seu salário bruto usando a tabela progressiva atualizada para 2026.",
@@ -6615,50 +6126,6 @@ const RAW_DYNAMIC_METADATA: {
     "faq": [
       { "q": "Quem é isento do IRRF em 2026?", "a": "Pela Lei nº 15.270/2025, a partir de janeiro de 2026 quem recebe rendimentos tributáveis mensais de até R$ 5.000,00 tem isenção total do IRRF (por meio da redução mensal de até R$ 312,89), além de redução gradual para rendas entre R$ 5.000,01 e R$ 7.350,00 e opção pelo desconto simplificado mensal de R$ 607,20." },
       { "q": "Quanto vale a dedução por dependente?", "a": "Cada dependente (filhos menores de 21 anos, cônjuge sem renda, pais idosos sob sua guarda, entre outros) gera uma dedução fixa de R$ 189,59 por mês na base de cálculo do IRRF." }
-    ]
-  },
-  {
-    "id": "adicional-noturno-clt",
-    "name": "Calculadora de Adicional Noturno",
-    "description": "Calcule o valor do adicional noturno de 20% sobre a hora normal, considerando a hora noturna reduzida de 52 minutos e 30 segundos.",
-    "category": "profissoes",
-    "icon": "Moon",
-    "tags": ["adicional noturno", "hora noturna", "clt", "trabalho noturno", "20%", "52 minutos", "salário"],
-    "type": "trab_noturno",
-    "inputs": [
-      { "id": "salario", "label": "Salário Base Mensal (R$)", "def": 2500, "type": "number", "min": 0, "max": 50000 },
-      { "id": "horas_mes", "label": "Jornada Mensal (horas)", "def": 220, "type": "number", "min": 100, "max": 300 },
-      { "id": "horas_noturnas", "label": "Horas Noturnas no Mês (relógio)", "def": 40, "type": "number", "min": 0, "max": 200 }
-    ],
-    "outputs": [
-      { "id": "adicional", "label": "Adicional Noturno Total", "pref": "R$ ", "isPrimary": true },
-      { "id": "hora_normal", "label": "Valor da Hora Normal", "pref": "R$ " },
-      { "id": "hora_noturna", "label": "Valor da Hora Noturna", "pref": "R$ " }
-    ],
-    "faq": [
-      { "q": "Por que a hora noturna tem apenas 52 minutos e 30 segundos?", "a": "A CLT (Art. 73, §1º) define que a hora noturna corresponde a 52 minutos e 30 segundos de trabalho. Isso significa que 7 horas de relógio entre 22h e 5h equivalem a 8 horas de trabalho para fins de pagamento, funcionando como um bônus adicional ao trabalhador noturno." },
-      { "q": "Qual o período considerado noturno?", "a": "Para trabalhadores urbanos, o horário noturno vai das 22h às 5h do dia seguinte. Para rurais na lavoura, é das 21h às 5h, e na pecuária, das 20h às 4h. O adicional mínimo previsto em lei é de 20% sobre a hora diurna." }
-    ]
-  },
-  {
-    "id": "calculadora-vale-transporte",
-    "name": "Calculadora de Vale-Transporte",
-    "description": "Descubra o desconto de até 6% do salário referente ao vale-transporte e quanto a empresa deve complementar mensalmente.",
-    "category": "profissoes",
-    "icon": "Bus",
-    "tags": ["vale transporte", "vt", "desconto", "6%", "passagem", "clt", "transporte", "ônibus"],
-    "type": "trab_vt",
-    "inputs": [
-      { "id": "salario", "label": "Salário Bruto Mensal (R$)", "def": 2500, "type": "number", "min": 0, "max": 50000 },
-      { "id": "custo_vt", "label": "Custo Mensal com Transporte (R$)", "def": 330, "type": "number", "min": 0, "max": 5000 }
-    ],
-    "outputs": [
-      { "id": "desconto", "label": "Desconto no Seu Salário (até 6%)", "pref": "R$ ", "isPrimary": true },
-      { "id": "parte_empresa", "label": "Complemento Pago pela Empresa", "pref": "R$ " }
-    ],
-    "faq": [
-      { "q": "O desconto de VT pode ultrapassar 6%?", "a": "Não. A legislação limita o desconto do vale-transporte a no máximo 6% do salário base do empregado. Se o custo real das passagens for menor que 6%, o desconto será o custo real. Se for maior, a empresa arca com a diferença." },
-      { "q": "Quem tem direito ao vale-transporte?", "a": "Todo empregado CLT que utilize transporte público coletivo para o deslocamento residência-trabalho e vice-versa tem direito ao VT, independentemente da distância. O benefício é custeado parcialmente pelo empregado (até 6%) e parcialmente pelo empregador." }
     ]
   },
   {

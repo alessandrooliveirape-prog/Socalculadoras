@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /api/
+Disallow: /api/contato
 Disallow: /*?*utm_*
 Disallow: /*?*ref=*
 Disallow: /admin*
