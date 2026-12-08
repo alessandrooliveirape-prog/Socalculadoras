@@ -712,6 +712,185 @@ export const handleExportPDF = async (payload: CalcStatePayload) => {
     doc.text('Página 1 de 1', 180, 280);
 
     doc.save(`relatorio-${activeCalculator}.pdf`);
+};
 
+export const handleExportOfficialLaudoPDF = async (
+  payload: CalcStatePayload,
+  opts: { holderName?: string; holderDoc?: string; orderId: string; protocol: string }
+) => {
+  const { jsPDF } = await import('jspdf');
+  const {
+    activeCalculator,
+    activeCalcDef,
+    compoundInterestResults,
+    cltVsPjResults,
+    profitMarginResults,
+    rescisaoCLTResults,
+    decimoTerceiroResults,
+    feriasCLTResults,
+    horasExtrasResults,
+    aposentadoriaINSSResults,
+    dynamicCalcInputs,
+    dynamicCalcOutputs,
+  } = payload;
 
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const title = activeCalcDef ? activeCalcDef.name : activeCalculator;
+  const nowBR = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Recife',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date());
+
+  // Official Executive Header
+  doc.setFillColor(15, 23, 42);
+  doc.rect(0, 0, 210, 42, 'F');
+  doc.setFillColor(245, 158, 11);
+  doc.rect(0, 42, 210, 2, 'F');
+
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('Helvetica', 'bold');
+  doc.setFontSize(16);
+  doc.text('MEMÓRIA DE CÁLCULO & LAUDO TÉCNICO OFICIAL', 15, 16);
+
+  doc.setFont('Helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.setTextColor(226, 232, 240);
+  doc.text(`Brasil Calculadoras • www.brasilcalculadoras.com.br`, 15, 23);
+  doc.text(`Emissão: ${nowBR} (Recife/PE) • Protocolo: ${opts.protocol}`, 15, 29);
+
+  doc.setFillColor(16, 185, 129);
+  doc.roundedRect(148, 12, 47, 8, 1.5, 1.5, 'F');
+  doc.setFont('Helvetica', 'bold');
+  doc.setFontSize(8);
+  doc.setTextColor(255, 255, 255);
+  doc.text('LAUDO VERIFICADO', 155, 17.3);
+
+  let y = 52;
+  doc.setTextColor(15, 23, 42);
+  doc.setFont('Helvetica', 'bold');
+  doc.setFontSize(13);
+  doc.text(`Calculadora / Demonstrativo: ${title}`, 15, y);
+  y += 8;
+
+  // Holder Identification Box
+  doc.setFillColor(248, 250, 252);
+  doc.setDrawColor(203, 213, 225);
+  doc.roundedRect(15, y - 3, 180, 18, 2, 2, 'FD');
+  doc.setFontSize(9);
+  doc.setFont('Helvetica', 'bold');
+  doc.text('IDENTIFICAÇÃO DO TITULAR / INTERESSADO:', 19, y + 3);
+  doc.setFont('Helvetica', 'normal');
+  doc.text(`Titular: ${opts.holderName || 'Não informado'}`, 19, y + 9);
+  doc.text(`CPF/CNPJ: ${opts.holderDoc || 'Não informado'}`, 115, y + 9);
+  y += 23;
+
+  // Collect structured summary rows from whichever calculator is active
+  const rows: [string, string][] = [];
+  const fmtBRL = (n: number) => `R$ ${Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+  if (activeCalculator === 'juros-compostos' && compoundInterestResults) {
+    rows.push(['Total Investido Líquido', fmtBRL(compoundInterestResults.totalInvested)]);
+    rows.push(['Rendimento em Juros Compostos', fmtBRL(compoundInterestResults.totalInterest)]);
+    rows.push(['Montante Final Projetado', fmtBRL(compoundInterestResults.finalAmount)]);
+  } else if (activeCalculator === 'clt-pj' && cltVsPjResults) {
+    rows.push(['Salário Líquido CLT Estimado', fmtBRL(cltVsPjResults.cltNet)]);
+    rows.push(['Rendimento Líquido PJ Estimado', fmtBRL(cltVsPjResults.pjNet)]);
+  } else if (activeCalculator === 'margem-lucro' && profitMarginResults) {
+    rows.push(['Lucro Bruto', fmtBRL(profitMarginResults.profit)]);
+    rows.push(['Margem de Lucro', `${Number(profitMarginResults.margin || 0).toFixed(2)}%`]);
+    rows.push(['Markup', `${Number(profitMarginResults.markup || 0).toFixed(2)}%`]);
+  } else if (activeCalculator === 'calculadora-de-rescisao-clt' && rescisaoCLTResults) {
+    rows.push(['Saldo de Salário', fmtBRL(rescisaoCLTResults.saldoSalario)]);
+    rows.push(['Férias Proporcionais + 1/3', fmtBRL(rescisaoCLTResults.feriasProporcionais)]);
+    rows.push(['13º Salário Proporcional', fmtBRL(rescisaoCLTResults.decimoTerceiro)]);
+    rows.push(['Total Líquido Estimado da Rescisão', fmtBRL(rescisaoCLTResults.totalLiquido || rescisaoCLTResults.totalRescisao)]);
+  } else if (activeCalculator === 'calculadora-de-decimo-terceiro' && decimoTerceiroResults) {
+    rows.push(['1ª Parcela', fmtBRL(decimoTerceiroResults.firstInstallment)]);
+    rows.push(['2ª Parcela', fmtBRL(decimoTerceiroResults.secondInstallment)]);
+    rows.push(['Total Líquido 13º Salário', fmtBRL(decimoTerceiroResults.netTotal)]);
+  } else if (activeCalculator === 'calculadora-de-ferias-clt' && feriasCLTResults) {
+    rows.push(['Valor Bruto Férias + 1/3', fmtBRL(feriasCLTResults.grossTotal)]);
+    rows.push(['Total Líquido a Receber', fmtBRL(feriasCLTResults.netTotal)]);
+  } else if (activeCalculator === 'calculadora-de-horas-extras' && horasExtrasResults) {
+    rows.push(['Valor da Hora Normal', fmtBRL(horasExtrasResults.hourlyRate)]);
+    rows.push(['Total de Horas Extras + DSR', fmtBRL(horasExtrasResults.totalExtraValue)]);
+  } else if (activeCalculator === 'simulador-de-aposentadoria-inss' && aposentadoriaINSSResults) {
+    rows.push(['Benefício Estimado INSS', fmtBRL(aposentadoriaINSSResults.estimatedBenefit)]);
+  } else if (dynamicCalcOutputs && Object.keys(dynamicCalcOutputs).length > 0) {
+    if (dynamicCalcInputs) {
+      Object.entries(dynamicCalcInputs).slice(0, 8).forEach(([k, v]) => {
+        rows.push([`Parâmetro: ${k}`, String(v)]);
+      });
+    }
+    Object.entries(dynamicCalcOutputs).slice(0, 12).forEach(([k, v]) => {
+      rows.push([`Resultado: ${k}`, typeof v === 'number' ? v.toLocaleString('pt-BR', { maximumFractionDigits: 2 }) : String(v)]);
+    });
+  }
+
+  if (rows.length === 0) {
+    rows.push(['Demonstrativo', title]);
+    rows.push(['Status da Memória de Cálculo', 'Parâmetros consolidados em tela na data de emissão']);
+  }
+
+  doc.setFont('Helvetica', 'bold');
+  doc.setFontSize(10.5);
+  doc.text('MEMÓRIA DE CÁLCULO CONSOLIDADA', 15, y);
+  y += 6;
+
+  doc.setFillColor(15, 23, 42);
+  doc.rect(15, y, 180, 7, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(8.5);
+  doc.text('ITEM / VERBA / PARÂMETRO', 18, y + 4.8);
+  doc.text('VALOR APURADO', 142, y + 4.8);
+  y += 7;
+
+  doc.setTextColor(15, 23, 42);
+  doc.setFont('Helvetica', 'normal');
+  rows.forEach(([label, value], idx) => {
+    if (y > 250) {
+      doc.addPage();
+      y = 20;
+    }
+    if (idx % 2 === 1) {
+      doc.setFillColor(248, 250, 252);
+      doc.rect(15, y, 180, 7, 'F');
+    }
+    doc.setDrawColor(226, 232, 240);
+    doc.line(15, y + 7, 195, y + 7);
+    doc.text(String(label).slice(0, 62), 18, y + 4.8);
+    doc.setFont('Helvetica', 'bold');
+    doc.text(String(value).slice(0, 32), 142, y + 4.8);
+    doc.setFont('Helvetica', 'normal');
+    y += 7;
+  });
+
+  y += 10;
+  doc.setFont('Helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.text('BASE METODOLÓGICA & NOTA TÉCNICA:', 15, y);
+  y += 5;
+  doc.setFont('Helvetica', 'normal');
+  doc.setFontSize(8.5);
+  const note = doc.splitTextToSize(
+    'Memória de cálculo elaborada com base nas tabelas oficiais vigentes em 2026 (CLT, INSS, IRRF e matemática financeira padrão). Este demonstrativo serve como apoio técnico para conferência junto a departamentos de RH, contadores, instituições financeiras e advogados.',
+    180
+  );
+  doc.text(note, 15, y);
+
+  // Official Footer with Protocol
+  doc.setDrawColor(203, 213, 225);
+  doc.line(15, 274, 195, 274);
+  doc.setFont('Helvetica', 'bold');
+  doc.setFontSize(7.5);
+  doc.setTextColor(71, 85, 105);
+  doc.text(`Protocolo Verificado: ${opts.protocol}  |  Pedido: ${opts.orderId.slice(0, 14)}`, 15, 279);
+  doc.setFont('Helvetica', 'normal');
+  doc.text('Brasil Calculadoras — www.brasilcalculadoras.com.br — Documento emitido sob demanda via PIX.', 15, 284);
+
+  doc.save(`laudo-oficial-${activeCalculator}-${opts.protocol}.pdf`);
 };

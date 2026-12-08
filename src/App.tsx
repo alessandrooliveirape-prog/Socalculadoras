@@ -30,6 +30,7 @@ import { useLocation } from 'wouter';
 import { CalculatorId, CalculatorCategory, CalculatorDef, HistoryEntry } from './types';
 import { AdSenseBanner } from './components/AdSenseBanner';
 import { AffiliateRecommendationCard } from './components/AffiliateRecommendationCard';
+import { PixCheckoutModal, PixUnlockResult } from './components/PixCheckoutModal';
 import { SiteHeader } from './components/SiteHeader';
 import { FooterAndLegals } from './components/FooterAndLegals';
 import { HomepageView } from './components/HomepageView';
@@ -1103,6 +1104,8 @@ export default function App() {
     triggerToast('📥 Planilha Excel / CSV baixada com sucesso!');
   };
 
+  const [pixLaudoOpen, setPixLaudoOpen] = useState(false);
+
   // Export Results back as a clean, styled, and ready-to-print official PDF report using standard PDF canvas library
   const exportToPDF = async () => {
     const { handleExportPDF } = await import('./utils/exportPDF');
@@ -1764,8 +1767,42 @@ export default function App() {
                           <FileDown className="w-3.5 h-3.5" />
                           <span>Gerar PDF</span>
                         </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setPixLaudoOpen(true)}
+                          className="px-3.5 py-2 text-xs font-black text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-all shadow-sm shrink-0"
+                          title="Memória de cálculo oficial com identificação do titular e protocolo verificável via PIX"
+                        >
+                          <FileDown className="w-3.5 h-3.5" />
+                          <span>Laudo Oficial PDF (R$ 5,90)</span>
+                        </button>
                       </div>
                     </div>
+
+                    <PixCheckoutModal
+                      open={pixLaudoOpen}
+                      onClose={() => setPixLaudoOpen(false)}
+                      calculatorName={activeCalc ? activeCalc.name : activeCalculator}
+                      calculatorId={activeCalculator}
+                      onUnlocked={async (result: PixUnlockResult) => {
+                        const verifyRes = await fetch('/api/pix/verify-unlock', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ unlockToken: result.unlockToken, productId: 'laudo_pdf_oficial' }),
+                        });
+                        if (verifyRes.ok) {
+                          const { handleExportOfficialLaudoPDF } = await import('./utils/exportPDF');
+                          await handleExportOfficialLaudoPDF(getStatePayload(), {
+                            holderName: result.holderName,
+                            holderDoc: result.holderDoc,
+                            orderId: result.orderId,
+                            protocol: result.protocol,
+                          });
+                          triggerToast(`✅ Laudo Oficial PDF liberado! Protocolo ${result.protocol}`);
+                        }
+                      }}
+                    />
 
                     {/* Primary content component view portal */}
                     <div className="transition-all duration-300">
