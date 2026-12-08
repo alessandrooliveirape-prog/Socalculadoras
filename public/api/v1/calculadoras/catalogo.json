@@ -3,8 +3,8 @@
     "fonte": "Brasil Calculadoras",
     "url": "https://www.brasilcalculadoras.com.br",
     "titulo": "Catálogo de Calculadoras e Simuladores Online",
-    "total_ferramentas": 175,
-    "atualizado_em": "2026-12-08T00:48:33.184Z",
+    "total_ferramentas": 163,
+    "atualizado_em": "2026-12-08T14:58:16.521Z",
     "licenca": "Uso público e livre com atribuição de fonte obrigatória"
   },
   "calculadoras": [
@@ -527,25 +527,11 @@
       "url": "https://www.brasilcalculadoras.com.br/conta-bar"
     },
     {
-      "id": "energia-eletrica",
-      "nome": "Consumo Elétrico Comparado",
-      "descricao": "Determine o custo de operação de eletrodomésticos cruzando Watts e tarifa contratual local.",
-      "categoria": "utilitarios",
-      "url": "https://www.brasilcalculadoras.com.br/energia-eletrica"
-    },
-    {
       "id": "ar-condicionado",
       "nome": "Ar Condicionado ideal (BTUs)",
       "descricao": "Calcule o dimensionamento térmico e BTUs recomendados para climatização de aposentos.",
       "categoria": "utilitarios",
       "url": "https://www.brasilcalculadoras.com.br/ar-condicionado"
-    },
-    {
-      "id": "quantidade-tinta",
-      "nome": "Cálculo de Latas de Tinta",
-      "descricao": "Identifique a quantidade de latas exigidas para pintura de áreas prediais quadrangulares.",
-      "categoria": "utilitarios",
-      "url": "https://www.brasilcalculadoras.com.br/quantidade-tinta"
     },
     {
       "id": "agua-chuveiro",
@@ -555,25 +541,11 @@
       "url": "https://www.brasilcalculadoras.com.br/agua-chuveiro"
     },
     {
-      "id": "churrasco-festa",
-      "nome": "Churrasco Evento Ingredientes",
-      "descricao": "Estime as porções alimentares de carne e bebidas ideais por convidado para evitar desperdício em festas.",
-      "categoria": "utilitarios",
-      "url": "https://www.brasilcalculadoras.com.br/churrasco-festa"
-    },
-    {
       "id": "alimentos-congelados",
       "nome": "Prazo Freezer Descongelamento",
       "descricao": "Saiba o tempo permitido de armazenamento e retenção de frescor nutritivo no freezer comercial.",
       "categoria": "utilitarios",
       "url": "https://www.brasilcalculadoras.com.br/alimentos-congelados"
-    },
-    {
-      "id": "espacador-azulejo",
-      "nome": "Quantidade Pisos & Azulejos",
-      "descricao": "Identifique as dimensões e número de revestimentos necessários para pavimentação.",
-      "categoria": "utilitarios",
-      "url": "https://www.brasilcalculadoras.com.br/espacador-azulejo"
     },
     {
       "id": "lista-supermercado",
@@ -737,13 +709,6 @@
       "url": "https://www.brasilcalculadoras.com.br/ponto-de-equilibrio-venda"
     },
     {
-      "id": "consumo-agua-ideal",
-      "nome": "Consumo Diário de Água",
-      "descricao": "Estime a cota hídrica diária ideal recomendada com base na massa corporal corporal.",
-      "categoria": "saude",
-      "url": "https://www.brasilcalculadoras.com.br/consumo-agua-ideal"
-    },
-    {
       "id": "percentual-gordura-corp",
       "nome": "Percentual de Gordura Estimado",
       "descricao": "Obtenha estimativas da constituição corporal cruzando dados de circunferências do corpo.",
@@ -772,13 +737,6 @@
       "url": "https://www.brasilcalculadoras.com.br/calculadora-sono-ideal"
     },
     {
-      "id": "calorias-atividades-fisicas",
-      "nome": "Gasto Calórico por Atividade",
-      "descricao": "Estime a perda energética média após realizar sessões prolongadas de atividades de exercícios.",
-      "categoria": "saude",
-      "url": "https://www.brasilcalculadoras.com.br/calorias-atividades-fisicas"
-    },
-    {
       "id": "peso-ideal-corp-raciol",
       "nome": "Proporção Corporal Recomendada",
       "descricao": "Calcule faixas nominais ideais de peso saudável associados aos limites de seu perfil biométrico.",
@@ -786,11 +744,11 @@
       "url": "https://www.brasilcalculadoras.com.br/peso-ideal-corp-raciol"
     },
     {
-      "id": "distribuição-macronutrientes",
+      "id": "distribuicao-macronutrientes",
       "nome": "Divisão de Macros (Dietas)",
       "descricao": "Planeje sua ingestão de macronutrientes balanceada baseada em metas de consumo nutricional diário.",
       "categoria": "saude",
-      "url": "https://www.brasilcalculadoras.com.br/distribuição-macronutrientes"
+      "url": "https://www.brasilcalculadoras.com.br/distribuicao-macronutrientes"
     },
     {
       "id": "pressao-arterial-check",
@@ -826,13 +784,6 @@
       "descricao": "Encontre o preço de diária correto integrando metas de faturamento, dias úteis e softwares de trabalho.",
       "categoria": "profissoes",
       "url": "https://www.brasilcalculadoras.com.br/diaria-freelancer"
-    },
-    {
-      "id": "frete-autonomo",
-      "nome": "Estimativa de Frete de Carga",
-      "descricao": "Calcule o frete de caminhões com base na distância percorrida, desgaste de pneus e pedágio.",
-      "categoria": "profissoes",
-      "url": "https://www.brasilcalculadoras.com.br/frete-autonomo"
     },
     {
       "id": "markup-artesanato",
@@ -1080,32 +1031,11 @@
       "url": "https://www.brasilcalculadoras.com.br/calculadora-de-salario-liquido"
     },
     {
-      "id": "calculadora-de-seguro-desemprego",
-      "nome": "Calculadora Seguro Desemprego",
-      "descricao": "Descubra o valor e a quantidade de parcelas que você tem direito ao dar entrada no Seguro Desemprego.",
-      "categoria": "profissoes",
-      "url": "https://www.brasilcalculadoras.com.br/calculadora-de-seguro-desemprego"
-    },
-    {
       "id": "calculadora-idade-gestacional",
       "nome": "Calculadora Idade Gestacional",
       "descricao": "Calcule com precisão de semanas e dias o seu tempo de gravidez e a data provável do parto.",
       "categoria": "saude",
       "url": "https://www.brasilcalculadoras.com.br/calculadora-idade-gestacional"
-    },
-    {
-      "id": "consumo-de-combustivel-kml",
-      "nome": "Calculadora de Combustível",
-      "descricao": "Estime o gasto exato e a quantidade de litros necessários para sua viagem considerando a autonomia do veículo.",
-      "categoria": "veiculos",
-      "url": "https://www.brasilcalculadoras.com.br/consumo-de-combustivel-kml"
-    },
-    {
-      "id": "calculadora-de-ipva",
-      "nome": "Calculadora de IPVA Anual",
-      "descricao": "Saiba o valor do imposto automotivo (IPVA) cruzando a alíquota do seu estado com o valor venal do carro.",
-      "categoria": "veiculos",
-      "url": "https://www.brasilcalculadoras.com.br/calculadora-de-ipva"
     },
     {
       "id": "simulador-inss-salario",
@@ -1120,20 +1050,6 @@
       "descricao": "Calcule o desconto do Imposto de Renda Retido na Fonte sobre o seu salário, considerando a dedução de INSS e dependentes na tabela 2026.",
       "categoria": "profissoes",
       "url": "https://www.brasilcalculadoras.com.br/simulador-irrf-salario"
-    },
-    {
-      "id": "adicional-noturno-clt",
-      "nome": "Calculadora de Adicional Noturno",
-      "descricao": "Calcule o valor do adicional noturno de 20% sobre a hora normal, considerando a hora noturna reduzida de 52 minutos e 30 segundos.",
-      "categoria": "profissoes",
-      "url": "https://www.brasilcalculadoras.com.br/adicional-noturno-clt"
-    },
-    {
-      "id": "calculadora-vale-transporte",
-      "nome": "Calculadora de Vale-Transporte",
-      "descricao": "Descubra o desconto de até 6% do salário referente ao vale-transporte e quanto a empresa deve complementar mensalmente.",
-      "categoria": "profissoes",
-      "url": "https://www.brasilcalculadoras.com.br/calculadora-vale-transporte"
     },
     {
       "id": "calculadora-salario-hora",
