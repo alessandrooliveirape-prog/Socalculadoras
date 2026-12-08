@@ -26,7 +26,12 @@ export const ML_AFFILIATE_TAG =
 
 export const ML_MATT_TOOL = '32650250';
 export const SHOPEE_UNIVERSAL_LINK = 'https://s.shopee.com.br/6q2dAlaxsG';
+export const AMAZON_ASSOCIATE_TAG = 'chacerto-20';
 export const ROTATION_DAYS = 3;
+
+export function buildAmazonSearchUrl(query: string, tag: string = AMAZON_ASSOCIATE_TAG): string {
+  return `https://www.amazon.com.br/s?k=${encodeURIComponent(query)}&tag=${tag}`;
+}
 
 export type AffiliateCategory =
   | 'saude'
@@ -508,6 +513,7 @@ export function getRotatedRecommendation(category?: string, nowMs: number = Date
   product: AffiliateProduct;
   shopeeUrl: string;
   mercadoLivreUrl?: string;
+  amazonUrl: string;
   serviceOffer: CategoryServiceOffer;
   productIndex: number;
 } {
@@ -523,6 +529,7 @@ export function getRotatedRecommendation(category?: string, nowMs: number = Date
     product,
     shopeeUrl: SHOPEE_CATEGORY_LINKS[normalizedCategory] || SHOPEE_UNIVERSAL_LINK,
     mercadoLivreUrl: ML_CATEGORY_LINKS[normalizedCategory],
+    amazonUrl: buildAmazonSearchUrl(product.query),
     serviceOffer: HIGH_INTENT_SERVICE_OFFERS[normalizedCategory],
     productIndex
   };
@@ -532,7 +539,7 @@ export function getRotatedRecommendation(category?: string, nowMs: number = Date
  * Envia evento de clique em link de afiliado / patrocínio para o Google Analytics 4 (quando carregado).
  */
 export function trackAffiliateClick(params: {
-  network: 'shopee' | 'mercadolivre' | 'sponsor';
+  network: 'shopee' | 'mercadolivre' | 'amazon' | 'sponsor';
   category: string;
   productId: string;
   placement: string;
