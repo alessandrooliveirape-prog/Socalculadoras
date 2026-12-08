@@ -501,7 +501,7 @@ export const getSeoContentForCalculator = (calc: CalculatorDef): CalculatorSeoCo
   const outputs = calc.outputs || [];
 
   const whatIs = detail
-    ? `${detail.domainConcept} Parte da área de ${catLabel} do Brasil Calculadoras, a ferramenta ${calc.name} executa a simulação diretamente no navegador, gratuitamente e sem cadastro.`
+    ? detail.domainConcept
     : `${calc.name}: ${calc.description} Disponível na categoria ${catLabel} do Brasil Calculadoras, permite simular diferentes cenários diretamente no navegador, sem cadastro.`;
 
   const stepByStep = CORE_STEP_BY_STEP[calc.id]
@@ -561,7 +561,7 @@ export const getSeoContentForCalculator = (calc: CalculatorDef): CalculatorSeoCo
   }
 
   return {
-    title: detail?.title || `${calc.name} Online Grátis 2026 | Brasil Calculadoras`,
+    title: detail?.title || `${calc.name} — Simulador Online (${catLabel}) | Brasil Calculadoras`,
     description: detail?.description || calc.description,
     whatIs,
     stepByStep,

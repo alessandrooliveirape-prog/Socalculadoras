@@ -6,7 +6,9 @@ import { GUIDES_ARTICLES } from './src/data/guidesArticles';
 
 const sitemapPath = path.resolve('./public/sitemap.xml');
 
-const today = new Date().toISOString().split('T')[0];
+// Data real de revisão editorial — atualizada apenas quando há mudanças reais no conteúdo,
+// evitando que o cron diário reescreva <lastmod> todos os dias e desperdice crawl budget.
+const CONTENT_LASTMOD = '2026-12-08';
 const seenUrls = new Set<string>(['https://www.brasilcalculadoras.com.br/']);
 
 let xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -14,8 +16,8 @@ let xml = `<?xml version="1.0" encoding="UTF-8"?>
   <!-- Página Principal / Central Geral -->
   <url>
     <loc>https://www.brasilcalculadoras.com.br/</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>${CONTENT_LASTMOD}</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 `;
@@ -30,7 +32,7 @@ Object.entries(CATEGORY_KEY_TO_SLUG).forEach(([key, slug]) => {
   <!-- Categoria: ${label} -->
   <url>
     <loc>${loc}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${CONTENT_LASTMOD}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>`;
@@ -45,7 +47,7 @@ CALCULATORS_CATALOG.forEach((calc) => {
   <!-- ${calc.name} -->
   <url>
     <loc>${loc}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${CONTENT_LASTMOD}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>`;
@@ -59,7 +61,7 @@ if (!seenUrls.has(guidesHubLoc)) {
   <!-- Central de Guias e Artigos Educativos -->
   <url>
     <loc>${guidesHubLoc}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${CONTENT_LASTMOD}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>`;
@@ -73,7 +75,7 @@ GUIDES_ARTICLES.forEach((article) => {
   <!-- Guia: ${article.title} -->
   <url>
     <loc>${loc}</loc>
-    <lastmod>${article.updatedAt || today}</lastmod>
+    <lastmod>${article.updatedAt || CONTENT_LASTMOD}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>`;
@@ -86,6 +88,7 @@ const institutionalEntries = [
   { slug: 'sobre', changefreq: 'monthly', priority: '0.50' },
   { slug: 'contato', changefreq: 'monthly', priority: '0.50' },
   { slug: 'cookies', changefreq: 'monthly', priority: '0.50' },
+  { slug: 'transparencia-adsense', changefreq: 'monthly', priority: '0.50' },
   { slug: 'anunciantes', changefreq: 'monthly', priority: '0.50' },
   { slug: 'desenvolvedores', changefreq: 'weekly', priority: '0.85' }
 ];
@@ -97,7 +100,7 @@ institutionalEntries.forEach(({ slug, changefreq, priority }) => {
   xml += `
   <url>
     <loc>${loc}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${CONTENT_LASTMOD}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;

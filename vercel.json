@@ -42,6 +42,19 @@
   ],
   "routes": [
     {
+      "src": "^/(.+)/$",
+      "has": [
+        {
+          "type": "host",
+          "value": "brasilcalculadoras.com.br"
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/$1"
+      }
+    },
+    {
       "src": "/(.*)",
       "has": [
         {
@@ -55,52 +68,157 @@
       }
     },
     {
-      "src": "/quem-somos",
+      "src": "^/quem-somos/?$",
       "status": 301,
       "headers": {
-        "Location": "/sobre"
+        "Location": "https://www.brasilcalculadoras.com.br/sobre"
       }
     },
     {
-      "src": "/sobre-nos",
+      "src": "^/sobre-nos/?$",
       "status": 301,
       "headers": {
-        "Location": "/sobre"
+        "Location": "https://www.brasilcalculadoras.com.br/sobre"
       }
     },
     {
-      "src": "/termos",
+      "src": "^/termos/?$",
       "status": 301,
       "headers": {
-        "Location": "/termos-de-uso"
+        "Location": "https://www.brasilcalculadoras.com.br/termos-de-uso"
       }
     },
     {
-      "src": "/terms",
+      "src": "^/terms/?$",
       "status": 301,
       "headers": {
-        "Location": "/termos-de-uso"
+        "Location": "https://www.brasilcalculadoras.com.br/termos-de-uso"
       }
     },
     {
-      "src": "/privacidade",
+      "src": "^/privacidade/?$",
       "status": 301,
       "headers": {
-        "Location": "/politica-de-privacidade"
+        "Location": "https://www.brasilcalculadoras.com.br/politica-de-privacidade"
       }
     },
     {
-      "src": "/privacy-policy",
+      "src": "^/privacy-policy/?$",
       "status": 301,
       "headers": {
-        "Location": "/politica-de-privacidade"
+        "Location": "https://www.brasilcalculadoras.com.br/politica-de-privacidade"
       }
     },
     {
-      "src": "/fale-conosco",
+      "src": "^/fale-conosco/?$",
       "status": 301,
       "headers": {
-        "Location": "/contato"
+        "Location": "https://www.brasilcalculadoras.com.br/contato"
+      }
+    },
+    {
+      "src": "^/api/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/desenvolvedores"
+      }
+    },
+    {
+      "src": "^/quimica-fizica-ciencia/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/quimica-fisica-ciencia"
+      }
+    },
+    {
+      "src": "^/(?:distribui%C3%A7%C3%A3o-macronutrientes|distribui%c3%a7%c3%a3o-macronutrientes|distribuição-macronutrientes)/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/distribuicao-macronutrientes"
+      }
+    },
+    {
+      "src": "^/calculadora-de-seguro-desemprego/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/estimativa-seguro-desemprego"
+      }
+    },
+    {
+      "src": "^/consumo-agua-ideal/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/agua-humana"
+      }
+    },
+    {
+      "src": "^/calculadora-de-ipva/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/ipva-estimado"
+      }
+    },
+    {
+      "src": "^/quantidade-tinta/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/const-tinta"
+      }
+    },
+    {
+      "src": "^/espacador-azulejo/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/const-piso"
+      }
+    },
+    {
+      "src": "^/frete-autonomo/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/log-calculo-frete"
+      }
+    },
+    {
+      "src": "^/adicional-noturno-clt/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/adicional-noturno"
+      }
+    },
+    {
+      "src": "^/calculadora-vale-transporte/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/desconto-vale-transporte"
+      }
+    },
+    {
+      "src": "^/calorias-atividades-fisicas/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/exercicio-calorias"
+      }
+    },
+    {
+      "src": "^/consumo-de-combustivel-kml/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/consumo-combustivel"
+      }
+    },
+    {
+      "src": "^/churrasco-festa/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/evento-churrasco"
+      }
+    },
+    {
+      "src": "^/energia-eletrica/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.brasilcalculadoras.com.br/energia-consumo"
       }
     },
     {

@@ -532,7 +532,7 @@ export const IMOBILIARIO_VEICULOS_SAUDE_SEO: Record<string, CalcSeoDetail> = {
       { q: 'É saudável tentar ficar abaixo do limite inferior de IMC 18,5?', a: 'Não. Permanecer abaixo de 18,5 aumenta riscos de imunidade baixa, deficiências nutricionais, perda óssea e alterações hormonais.' }
     ]
   },
-  'distribuição-macronutrientes': {
+  'distribuicao-macronutrientes': {
     domainConcept: 'Controlar apenas o total de calorias diárias (kcal) sem observar a divisão entre Carboidratos, Proteínas e Gorduras pode comprometer tanto a saciedade quanto a composição corporal: uma dieta de 2.000 kcal pobre em proteínas e rica apenas em açúcares leva à perda de massa magra e picos de fome. Esta calculadora converte qualquer meta calórica diária em gramas exatos de cada macronutriente usando a distribuição equilibrada padrão 40% / 30% / 30%, considerando a densidade energética fisiológica de 4 kcal/g para carboidratos e proteínas e 9 kcal/g para gorduras.',
     formulaText: 'Carboidratos (g) = (Meta Calórica × 0,40) / 4. Proteínas (g) = (Meta Calórica × 0,30) / 4. Gorduras Saudáveis (g) = (Meta Calórica × 0,30) / 9.',
     whenToUse: 'Use após calcular sua meta diária de calorias (para manutenção, déficit ou superávit) para montar listas de compras e acompanhar aplicativos contadores de macros.',
