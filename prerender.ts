@@ -178,8 +178,8 @@ function injectMetadata(htmlTemplate: string, title: string, description: string
 }
 
 // 1. Pre-render Homepage
-const homeTitle = 'Brasil Calculadoras | Calculadoras Online Gratuitas Finanças, Trabalho e Saúde';
-const homeDesc = 'Calculadoras online gratuitas para finanças, trabalho, saúde, estudos, veículos e muito mais. Simulações rápidas, sem cadastro e 100% gratuitas.';
+const homeTitle = 'Calculadoras Online Grátis: CLT, Finanças e Saúde (2026)';
+const homeDesc = 'Mais de 160 calculadoras online grátis: rescisão, faltas, Move Brasil, juros, IMC e muito mais. Resultado na hora, sem cadastro.';
 const homeUrl = 'https://www.brasilcalculadoras.com.br/';
 
 const homepageSchema = {
