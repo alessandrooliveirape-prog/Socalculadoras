@@ -508,7 +508,7 @@ export const FINANCAS_TRABALHISTA_SEO: Record<string, CalcSeoDetail> = {
     ]
   },
   'salario-professor': {
-    title: 'Calculadora de Salário de Professor 2026: Piso do Magistério, 20h/40h, Hora-Atividade, INSS e IRRF | Brasil Calculadoras',
+    title: 'Salário de Professor 2026: Calculadora 20h/40h, Piso e Hora-Atividade',
     description: 'Calcule o salário bruto e líquido de professor em 2026 para jornadas de 20h ou 40h com fator de 4,5 semanas (Art. 320 CLT), hora-atividade, DSR (1/6), Piso do Magistério, INSS e IRRF.',
     domainConcept: 'A remuneração de professores no Brasil varia conforme o vínculo (rede privada pela CLT ou rede pública sob o Piso Salarial Profissional Nacional do Magistério — Lei nº 11.738/2008). Na rede particular, o cálculo padrão do Art. 320 da CLT multiplica as horas-aula semanais (como jornadas de 20h ou 40h) pelo valor da hora-aula e pelo fator de 4,5 semanas mensais, somando o adicional de hora-atividade previsto em convenção coletiva e 1/6 de Descanso Semanal Remunerado (DSR). Sobre o bruto apurado, incidem as tabelas progressivas de INSS e IRRF vigentes em 2026.',
     formulaText: 'Salário Base = Horas-Aula Semanais × Valor da Hora-Aula × 4,5 semanas (Art. 320 CLT). Hora-Atividade = Salário Base × (% Hora-Atividade / 100). DSR = (Salário Base + Hora-Atividade) / 6 (quando aplicável). Sobre o Salário Bruto Total incidem o INSS progressivo 2026 (faixas de 7,5% a 14% até o teto de R$ 8.475,55, desconto máximo de R$ 988,09) e o IRRF 2026 conforme a Lei nº 15.270/2025 (desconto simplificado mensal de R$ 607,20 ou deduções legais com R$ 189,59 por dependente, isenção total para rendas tributáveis até R$ 5.000,00 e redução gradual entre R$ 5.000,01 e R$ 7.350,00).',

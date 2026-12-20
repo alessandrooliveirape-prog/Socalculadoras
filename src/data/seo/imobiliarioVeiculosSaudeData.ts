@@ -251,8 +251,8 @@ export const IMOBILIARIO_VEICULOS_SAUDE_SEO: Record<string, CalcSeoDetail> = {
     ]
   },
   'move-brasil': {
-    title: 'Simulador e Calculadora Move Brasil 2026: Moto, Carro, Caixa e Banco do Brasil | Brasil Calculadoras',
-    description: 'Simulador e calculadora Move Brasil 2026 grátis e online para moto, carro e caminhão via Caixa Econômica Federal e Banco do Brasil. Compare parcela, entrada, prazo e CET.',
+    title: 'Simulador Move Brasil 2026: Moto, Carro, Caixa e BB (Grátis)',
+    description: 'Simule o Move Brasil 2026 para moto, carro ou caminhão na Caixa e no Banco do Brasil. Veja parcela, entrada, prazo e CET na hora. Grátis, sem cadastro.',
     domainConcept: 'O Programa Move Brasil reúne linhas especiais de crédito voltadas à renovação de frota para trabalhadores do transporte — motoristas de aplicativo (Uber/99), taxistas, entregadores motociclistas e caminhoneiros autônomos — com operação por bancos públicos como Banco do Brasil e Caixa Econômica Federal, além de linhas com lastro do BNDES. Esta calculadora permite simular gratuitamente e online a prestação estimada pela Tabela Price para moto, carro ou caminhão leve, comparando diferentes valores de entrada e prazos em relação a um financiamento tradicional.',
     formulaText: 'A simulação aplica a fórmula da Tabela Price sobre o saldo financiado (Valor do Veículo menos Entrada) utilizando taxas referenciais educativas para comparar a prestação estimada frente a uma taxa média de mercado tradicional. As condições efetivas de juros e CET variam conforme a análise de crédito e o regulamento vigente em cada banco operador.',
     whenToUse: 'Use antes de ir à concessionária ou à agência da Caixa ou do Banco do Brasil para testar cenários de financiamento de moto, carro de aplicativo ou utilitário leve, avaliando o peso da parcela no seu faturamento mensal.',
@@ -311,6 +311,8 @@ export const IMOBILIARIO_VEICULOS_SAUDE_SEO: Record<string, CalcSeoDetail> = {
     ]
   },
   'tempo-viagem': {
+    title: 'Quantas Horas de Viagem? Calculadora de Tempo por Km e Velocidade',
+    description: 'Descubra quantas horas dura sua viagem de carro: informe os km e a velocidade média e veja o tempo na hora, com paradas. Grátis e sem cadastro.',
     domainConcept: 'Planejar o horário de saída e chegada em viagens rodoviárias de lazer ou logística requer mais do que dividir a quilometragem no GPS pela velocidade máxima da via. Pedágios, trechos de serra, caminhões em pista simples e paradas rápidas para abastecimento ou café alteram significativamente a velocidade média efetiva do percurso. Somar o tempo líquido de condução ao tempo previsto em paradas produz uma janela realista de chegada.',
     formulaText: 'Tempo Estimado Total (horas decimais) = (Distância em km / Velocidade Média Esperada em km/h) + (Minutos em Paradas / 60).',
     whenToUse: 'Use ao programar viagens em família, agendar check-in de hotéis ou estimar horários de chegada para reuniões fora da cidade.',
@@ -319,6 +321,7 @@ export const IMOBILIARIO_VEICULOS_SAUDE_SEO: Record<string, CalcSeoDetail> = {
       { name: 'PRF - Recomendações de Segurança Viária e Descanso', url: 'https://www.gov.br/prf/pt-br' }
     ],
     extraFaqs: [
+      { q: 'Quantas horas leva uma viagem de 100 km, 200 km ou 300 km de carro?', a: 'A 80 km/h de média: 100 km levam 1h15min, 200 km levam 2h30min e 300 km levam 3h45min, sem contar paradas. A 60 km/h: 1h40min, 3h20min e 5h. Informe sua distância na calculadora acima para o tempo exato.' },
       { q: 'Como converter o resultado decimal (ex: 3,33 horas) em horas e minutos?', a: 'A parte inteira corresponde às horas (3h) e a parte decimal multiplicada por 60 corresponde aos minutos (0,33 × 60 ≈ 20 minutos, totalizando 3h20min).' },
       { q: 'De quantas em quantas horas devo fazer paradas em viagens longas?', a: 'Especialistas em segurança viária recomendam fazer uma pausa de 15 minutos a cada 2 ou 3 horas contínuas ao volante para hidratação, alongamento e manutenção da atenção.' },
       { q: 'Chuvas fortes ou neblina reduzem em quanto a velocidade média?', a: 'Sob chuva intensa ou serra com neblina, a velocidade segura recomendada cai de 25% a 40%, aumentando proporcionalmente o tempo total da viagem.' }
