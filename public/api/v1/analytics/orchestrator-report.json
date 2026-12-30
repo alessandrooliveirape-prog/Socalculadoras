@@ -1,6 +1,6 @@
 {
   "site": "https://www.brasilcalculadoras.com.br",
-  "timestamp": "2026-12-29T19:12:37.361Z",
+  "timestamp": "2026-12-30T18:44:06.335Z",
   "overallScore": 100,
   "overallStatus": "HEALTHY",
   "subagents": [
@@ -47,10 +47,10 @@
       "status": "HEALTHY",
       "score": 15,
       "maxScore": 15,
-      "summary": "Infraestrutura Vercel Edge operando com SLA normal (16ms).",
+      "summary": "Infraestrutura Vercel Edge operando com SLA normal (20ms).",
       "details": {
         "vercelJsonValid": true,
-        "latencyMs": 16,
+        "latencyMs": 20,
         "status": 200
       },
       "issues": [],
@@ -142,5 +142,5 @@
     "Endpoints JSON atualizados via generateApiData().",
     "Submissão IndexNow concluída com 2 respostas válidas."
   ],
-  "executionTimeMs": 1670
+  "executionTimeMs": 2013
 }
