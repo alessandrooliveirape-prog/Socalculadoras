@@ -1,6 +1,6 @@
 {
   "site": "https://www.brasilcalculadoras.com.br",
-  "timestamp": "2026-12-31T19:03:40.936Z",
+  "timestamp": "2027-01-01T19:04:23.717Z",
   "overallScore": 100,
   "overallStatus": "HEALTHY",
   "subagents": [
@@ -142,5 +142,5 @@
     "Endpoints JSON atualizados via generateApiData().",
     "Submissão IndexNow concluída com 2 respostas válidas."
   ],
-  "executionTimeMs": 2948
+  "executionTimeMs": 3351
 }
