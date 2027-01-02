@@ -82,6 +82,57 @@ export const FooterAndLegals: React.FC<FooterAndLegalsProps> = ({ onCategoryClic
             <h2 className="text-xs font-bold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">Institucional &amp; Editorial</h2>
             <div className="flex flex-col gap-2.5">
               <a
+                href="/documentos"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setLocation('/documentos');
+                }}
+                className="text-left text-xs text-emerald-300 hover:text-emerald-200 transition-all flex items-center gap-1.5 cursor-pointer font-bold"
+              >
+                <FileText className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Documentos &amp; Contratos Prontos</span>
+              </a>
+              <a
+                href="/documentos/contrato-aluguel-residencial"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setLocation('/documentos/contrato-aluguel-residencial');
+                }}
+                className="text-left text-[11px] text-slate-400 hover:text-emerald-300 transition-all pl-5 cursor-pointer"
+              >
+                • Contrato de Aluguel Residencial
+              </a>
+              <a
+                href="/documentos/contrato-compra-venda-veiculo"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setLocation('/documentos/contrato-compra-venda-veiculo');
+                }}
+                className="text-left text-[11px] text-slate-400 hover:text-emerald-300 transition-all pl-5 cursor-pointer"
+              >
+                • Contrato Compra e Venda Veículo
+              </a>
+              <a
+                href="/documentos/carta-pedido-de-demissao"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setLocation('/documentos/carta-pedido-de-demissao');
+                }}
+                className="text-left text-[11px] text-slate-400 hover:text-emerald-300 transition-all pl-5 cursor-pointer"
+              >
+                • Carta de Pedido de Demissão
+              </a>
+              <a
+                href="/documentos/orcamento-profissional-pdf"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setLocation('/documentos/orcamento-profissional-pdf');
+                }}
+                className="text-left text-[11px] text-slate-400 hover:text-emerald-300 transition-all pl-5 cursor-pointer"
+              >
+                • Orçamento Profissional PDF
+              </a>
+              <a
                 href="/guias"
                 onClick={(e) => {
                   e.preventDefault();

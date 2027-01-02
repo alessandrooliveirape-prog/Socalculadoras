@@ -8,12 +8,15 @@ export interface PixProductDef {
   amount: number;
   amountCents: number;
   title: string;
+  unlockTtlMs?: number;
+  unlocksAll?: boolean;
 }
 
 export const SITE_ID = 'brasilcalculadoras';
 export const SITE_URL = 'https://www.brasilcalculadoras.com.br';
 export const PIX_ORDER_TTL_MS = 30 * 60 * 1000;
 export const PIX_UNLOCK_TTL_MS = 24 * 60 * 60 * 1000;
+export const PIX_VIP_PASS_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 export const PIX_IDEMPOTENCY_WINDOW_MS = 15 * 60 * 1000;
 
 export const PIX_PRODUCTS: Record<string, PixProductDef> = {
@@ -22,6 +25,32 @@ export const PIX_PRODUCTS: Record<string, PixProductDef> = {
     amount: 5.9,
     amountCents: 590,
     title: 'Brasil Calculadoras — Laudo e Memória de Cálculo Oficial em PDF',
+  },
+  documento_avulso_pdf: {
+    id: 'documento_avulso_pdf',
+    amount: 7.9,
+    amountCents: 790,
+    title: 'Brasil Calculadoras — Documento Pronto (PDF + Word Editável)',
+  },
+  contrato_completo_pro: {
+    id: 'contrato_completo_pro',
+    amount: 9.9,
+    amountCents: 990,
+    title: 'Brasil Calculadoras — Contrato Profissional Completo (PDF + Word + Guia Gov.br)',
+  },
+  combo_laudo_documento: {
+    id: 'combo_laudo_documento',
+    amount: 11.9,
+    amountCents: 1190,
+    title: 'Brasil Calculadoras — Combo Laudo Oficial + Documento/Contrato Completo',
+  },
+  passe_documentos_30d: {
+    id: 'passe_documentos_30d',
+    amount: 19.9,
+    amountCents: 1990,
+    title: 'Brasil Calculadoras — Passe VIP 30 Dias (Documentos, Contratos e Laudos Ilimitados)',
+    unlockTtlMs: PIX_VIP_PASS_TTL_MS,
+    unlocksAll: true,
   },
 };
 
@@ -345,6 +374,10 @@ export async function handlePixCreate(req: any, res: any) {
           first_name: sanitizedMeta.holderName || 'Cliente',
           last_name: 'Brasil Calculadoras',
         },
+        metadata: {
+          product_id: productId,
+          resource_id: resourceId,
+        },
         external_reference: orderId,
         notification_url: `${SITE_URL}/api/pix/webhook`,
       }),
@@ -388,6 +421,19 @@ export async function handlePixCreate(req: any, res: any) {
   } catch {
     return res.status(503).json({ success: false, error: 'Erro de comunicação com o Mercado Pago.' });
   }
+}
+
+export function isUnlockTokenAuthorizedForProduct(tokenProductId: string, expectedProduct: string): boolean {
+  if (!expectedProduct) return true;
+  if (tokenProductId === expectedProduct) return true;
+  if (tokenProductId === 'passe_documentos_30d') return true;
+  if (
+    tokenProductId === 'combo_laudo_documento' &&
+    ['laudo_pdf_oficial', 'documento_avulso_pdf', 'contrato_completo_pro'].includes(expectedProduct)
+  ) {
+    return true;
+  }
+  return false;
 }
 
 export async function handlePixStatus(req: any, res: any) {
@@ -449,6 +495,10 @@ export async function handlePixStatus(req: any, res: any) {
     });
 
     const nowMs = Date.now();
+    const unlockTtlMs = product.unlockTtlMs || PIX_UNLOCK_TTL_MS;
+    const unlockExpiresAt = nowMs + unlockTtlMs;
+    const unlocksAll = Boolean(product.unlocksAll);
+
     const unlockToken = await signToken(
       {
         kind: 'unlock',
@@ -460,8 +510,9 @@ export async function handlePixStatus(req: any, res: any) {
         email: ctx.email,
         amountCents: ctx.amountCents,
         protocol,
+        unlocksAll,
         iat: nowMs,
-        exp: nowMs + PIX_UNLOCK_TTL_MS,
+        exp: unlockExpiresAt,
       },
       hmacSecret
     );
@@ -473,6 +524,8 @@ export async function handlePixStatus(req: any, res: any) {
       productId: ctx.productId,
       resourceId: ctx.resourceId,
       protocol,
+      unlocksAll,
+      expiresAt: unlockExpiresAt,
       unlockToken,
     });
   } catch {
@@ -496,7 +549,7 @@ export async function handlePixVerifyUnlock(req: any, res: any) {
     !verified ||
     verified.kind !== 'unlock' ||
     verified.site !== SITE_ID ||
-    (expectedProduct && verified.productId !== expectedProduct)
+    !isUnlockTokenAuthorizedForProduct(String(verified.productId || ''), expectedProduct)
   ) {
     return res.status(403).json({ valid: false, error: 'Token de desbloqueio inválido ou expirado.' });
   }
@@ -507,6 +560,8 @@ export async function handlePixVerifyUnlock(req: any, res: any) {
     productId: verified.productId,
     resourceId: verified.resourceId,
     protocol: verified.protocol,
+    unlocksAll: Boolean(verified.unlocksAll || verified.productId === 'passe_documentos_30d'),
+    expiresAt: verified.exp,
   });
 }
 
@@ -552,15 +607,17 @@ export async function handlePixWebhook(req: any, res: any) {
     const mpData = await mpRes.json().catch(() => ({}));
     if (mpRes.ok && mpData?.status === 'approved' && mpData?.external_reference) {
       const orderId = String(mpData.external_reference);
+      const rawMetaProductId = String(mpData?.metadata?.product_id || '').trim();
+      const resolvedProductId = PIX_PRODUCTS[rawMetaProductId] ? rawMetaProductId : 'laudo_pdf_oficial';
       await withOrderMutex(orderId, async () => {
         if (!processedOrderIds.has(orderId)) {
           processedOrderIds.add(orderId);
           await dispatchPaidAlert({
             orderId,
-            productId: 'laudo_pdf_oficial',
+            productId: resolvedProductId,
             amountCents: Math.round(Number(mpData.transaction_amount || 0) * 100),
             email: mpData?.payer?.email || 'cliente@brasilcalculadoras.com.br',
-            meta: { paymentId },
+            meta: { paymentId, resourceId: String(mpData?.metadata?.resource_id || '') },
           });
         }
       });

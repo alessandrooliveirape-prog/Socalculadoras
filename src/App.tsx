@@ -31,11 +31,13 @@ import { CalculatorId, CalculatorCategory, CalculatorDef, HistoryEntry } from '.
 import { AdSenseBanner } from './components/AdSenseBanner';
 import { AffiliateRecommendationCard } from './components/AffiliateRecommendationCard';
 import { PixCheckoutModal, PixUnlockResult } from './components/PixCheckoutModal';
+import { PostCalcMonetizationPanel, MobileStickyMonetizationBar } from './components/PostCalcMonetizationPanel';
 import { SiteHeader } from './components/SiteHeader';
 import { FooterAndLegals } from './components/FooterAndLegals';
 import { HomepageView } from './components/HomepageView';
 
 const GuidesView = lazy(() => import('./components/GuidesView').then(m => ({ default: m.GuidesView })));
+const DocumentsHubView = lazy(() => import('./components/DocumentsHubView').then(m => ({ default: m.DocumentsHubView })));
 const LegalPage = lazy(() => import('./components/LegalPages').then(m => ({ default: m.LegalPage })));
 const DesenvolvedoresView = lazy(() => import('./components/DesenvolvedoresView').then(m => ({ default: m.DesenvolvedoresView })));
 const CompoundInterestCalc = lazy(() => import('./components/CompoundInterestCalc').then(m => ({ default: m.CompoundInterestCalc })));
@@ -55,6 +57,8 @@ const SimplePercentageCalc = lazy(() => import('./components/SimplePercentageCal
 const CarFinanceCalc = lazy(() => import('./components/CarFinanceCalc').then(m => ({ default: m.CarFinanceCalc })));
 const AdSenseEarningsCalc = lazy(() => import('./components/AdSenseEarningsCalc').then(m => ({ default: m.AdSenseEarningsCalc })));
 import { CALCULATORS_CATALOG, CATEGORY_MAP } from './data/calculatorsCatalog';
+import { DOCUMENTS_CATALOG, getDocumentBySlug } from './data/documentsCatalog';
+import { getActiveVipPass, getStoredUnlockFor, verifyStoredUnlockWithServer } from './utils/pixPassStorage';
 import { buildHistorySummary } from './utils/historyManager';
 import { handleExportCSV } from './utils/exportCSV';
 import {
@@ -166,6 +170,11 @@ export function shouldNoIndexRoute(pathname: string, search: string): boolean {
   if (cleanPath.startsWith('guias/')) {
     const slug = cleanPath.slice('guias/'.length);
     return !GUIDES_ARTICLES.some(g => g.slug === slug);
+  }
+  if (cleanPath === 'documentos') return false;
+  if (cleanPath.startsWith('documentos/')) {
+    const slug = cleanPath.slice('documentos/'.length);
+    return !DOCUMENTS_CATALOG.some(d => d.slug === slug);
   }
   if (CANONICAL_LEGAL_SLUGS.includes(cleanPath)) return false;
   if (Object.values(CATEGORY_KEY_TO_SLUG).includes(cleanPath)) return false;
@@ -717,6 +726,115 @@ export default function App() {
       return;
     }
 
+    if (normalizedPath === '/documentos' || normalizedPath.startsWith('/documentos/')) {
+      const slug = normalizedPath === '/documentos' ? null : normalizedPath.slice('/documentos/'.length);
+      const docDef = slug ? getDocumentBySlug(slug) : undefined;
+      const docTitle = docDef
+        ? docDef.seoTitle
+        : 'Central de Documentos, Contratos e Orçamentos Prontos em PDF e Word | Brasil Calculadoras';
+      const docDesc = docDef
+        ? docDef.seoDescription
+        : 'Gere contratos de aluguel, compra e venda de veículo, pedido de demissão, recibos, recursos de multa e orçamentos em PDF A4 e Word editável em 1 minuto.';
+      const canonicalUrl = docDef
+        ? `https://www.brasilcalculadoras.com.br/documentos/${docDef.slug}`
+        : 'https://www.brasilcalculadoras.com.br/documentos';
+
+      document.title = docTitle;
+
+      let metaDesc = document.querySelector('meta[name="description"]');
+      if (!metaDesc) {
+        metaDesc = document.createElement('meta');
+        metaDesc.setAttribute('name', 'description');
+        document.head.appendChild(metaDesc);
+      }
+      metaDesc.setAttribute('content', docDesc);
+
+      let canonicalLink = document.querySelector('link[rel="canonical"]');
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalLink);
+      }
+      canonicalLink.setAttribute('href', canonicalUrl);
+
+      updateMetaTag('property', 'og:title', docTitle);
+      updateMetaTag('property', 'og:description', docDesc);
+      updateMetaTag('property', 'og:url', canonicalUrl);
+      updateMetaTag('property', 'og:type', 'website');
+      updateMetaTag('name', 'twitter:card', 'summary_large_image');
+      updateMetaTag('name', 'twitter:title', docTitle);
+      updateMetaTag('name', 'twitter:description', docDesc);
+
+      try {
+        let script = document.getElementById('jsonld-seo') as HTMLScriptElement;
+        if (!script) {
+          script = document.createElement('script');
+          script.id = 'jsonld-seo';
+          script.type = 'application/ld+json';
+          document.head.appendChild(script);
+        }
+        const schemas: any[] = [];
+        if (docDef) {
+          schemas.push({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": docDef.title,
+            "description": docDef.seoDescription,
+            "url": canonicalUrl,
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "All",
+            "offers": {
+              "@type": "Offer",
+              "price": docDef.price.toFixed(2),
+              "priceCurrency": "BRL"
+            }
+          });
+          if (docDef.faq.length > 0) {
+            schemas.push({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": docDef.faq.map(f => ({
+                "@type": "Question",
+                "name": f.q,
+                "acceptedAnswer": { "@type": "Answer", "text": f.a }
+              }))
+            });
+          }
+          schemas.push({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.brasilcalculadoras.com.br/" },
+              { "@type": "ListItem", "position": 2, "name": "Documentos & Contratos", "item": "https://www.brasilcalculadoras.com.br/documentos" },
+              { "@type": "ListItem", "position": 3, "name": docDef.shortTitle, "item": canonicalUrl }
+            ]
+          });
+        } else {
+          schemas.push({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": docTitle,
+            "description": docDesc,
+            "url": canonicalUrl
+          });
+          schemas.push({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.brasilcalculadoras.com.br/" },
+              { "@type": "ListItem", "position": 2, "name": "Documentos & Contratos", "item": canonicalUrl }
+            ]
+          });
+        }
+        script.textContent = JSON.stringify(schemas);
+      } catch (e) { }
+
+      logSeoInteraction(normalizedPath, 'view');
+      setAdRefreshTrigger(prev => prev + 1);
+      checkSeoOverrides(canonicalUrl);
+      return;
+    }
+
     const isHome = location === '/' || location === '';
     if (isHome) {
       const homeTitle = 'Brasil Calculadoras | Calculadoras Online Gratuitas Finanças, Trabalho e Saúde';
@@ -1105,6 +1223,29 @@ export default function App() {
   };
 
   const [pixLaudoOpen, setPixLaudoOpen] = useState(false);
+  const [pixModalMode, setPixModalMode] = useState<'laudo' | 'vip'>('laudo');
+
+  const handleOpenLaudoOrVip = async (mode: 'laudo' | 'vip' = 'laudo') => {
+    if (mode === 'laudo') {
+      const stored = getStoredUnlockFor('laudo_pdf_oficial', activeCalculator);
+      if (stored) {
+        const valid = await verifyStoredUnlockWithServer(stored, 'laudo_pdf_oficial');
+        if (valid) {
+          const { handleExportOfficialLaudoPDF } = await import('./utils/exportPDF');
+          await handleExportOfficialLaudoPDF(getStatePayload(), {
+            holderName: '',
+            holderDoc: '',
+            orderId: stored.orderId,
+            protocol: stored.protocol,
+          });
+          triggerToast(`✅ Laudo Oficial liberado pelo seu passe (${stored.protocol})!`);
+          return;
+        }
+      }
+    }
+    setPixModalMode(mode);
+    setPixLaudoOpen(true);
+  };
 
   // Export Results back as a clean, styled, and ready-to-print official PDF report using standard PDF canvas library
   const exportToPDF = async () => {
@@ -1112,7 +1253,7 @@ export default function App() {
     await handleExportPDF(getStatePayload());
     setAdImpressions(prev => prev + 1);
     setAdRefreshTrigger(prev => prev + 1);
-    triggerToast('📥 Relatório PDF Gerado e Exportado com Sucesso!');
+    triggerToast('📥 Resumo PDF Gerado e Exportado com Sucesso!');
   };
 
   const activeCalc = React.useMemo(() => {
@@ -1378,6 +1519,13 @@ export default function App() {
               activeSlug={normalizedLocation === '/guias' ? null : normalizedLocation.slice('/guias/'.length)}
               onNavigate={(path) => setLocation(path)}
               onSelectCalculator={(id) => selectCalculator(id as CalculatorId)}
+            />
+          ) : normalizedLocation === '/documentos' || normalizedLocation.startsWith('/documentos/') ? (
+            <DocumentsHubView
+              activeSlug={normalizedLocation === '/documentos' ? null : normalizedLocation.slice('/documentos/'.length)}
+              onNavigate={(path) => setLocation(path)}
+              onSelectCalculator={(id) => selectCalculator(id as CalculatorId)}
+              onToast={triggerToast}
             />
           ) : normalizedLocation === '/' ? (
             <HomepageView
@@ -1761,21 +1909,21 @@ export default function App() {
 
                         <button
                           onClick={exportToPDF}
-                          className="px-3.5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 active:scale-95 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-all shadow-sm shrink-0"
-                          title="Imprime um documento A4 certificado em PDF"
+                          className="px-3.5 py-2 text-xs font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 active:scale-95 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-all shadow-xs shrink-0"
+                          title="Resumo básico em PDF para conferência rápida"
                         >
                           <FileDown className="w-3.5 h-3.5" />
-                          <span>Gerar PDF</span>
+                          <span>Resumo PDF</span>
                         </button>
 
                         <button
                           type="button"
-                          onClick={() => setPixLaudoOpen(true)}
+                          onClick={() => void handleOpenLaudoOrVip('laudo')}
                           className="px-3.5 py-2 text-xs font-black text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-all shadow-sm shrink-0"
                           title="Memória de cálculo oficial com identificação do titular e protocolo verificável via PIX"
                         >
                           <FileDown className="w-3.5 h-3.5" />
-                          <span>Laudo Oficial PDF (R$ 5,90)</span>
+                          <span>{getActiveVipPass() ? 'Baixar Laudo Oficial (VIP)' : 'Laudo Oficial PDF (R$ 5,90)'}</span>
                         </button>
                       </div>
                     </div>
@@ -1783,23 +1931,73 @@ export default function App() {
                     <PixCheckoutModal
                       open={pixLaudoOpen}
                       onClose={() => setPixLaudoOpen(false)}
-                      calculatorName={activeCalc ? activeCalc.name : activeCalculator}
-                      calculatorId={activeCalculator}
+                      calculatorName={
+                        pixModalMode === 'vip'
+                          ? 'Passe VIP 30 Dias (Documentos + Laudos)'
+                          : activeCalc
+                            ? activeCalc.name
+                            : activeCalculator
+                      }
+                      calculatorId={pixModalMode === 'vip' ? 'passe-vip-30d' : activeCalculator}
+                      resourceId={pixModalMode === 'vip' ? 'passe-vip-30d' : activeCalculator}
+                      productId={pixModalMode === 'vip' ? 'passe_documentos_30d' : 'laudo_pdf_oficial'}
+                      productTitle={
+                        pixModalMode === 'vip'
+                          ? 'Passe VIP 30 Dias — Documentos & Laudos Ilimitados'
+                          : 'Laudo e Memória de Cálculo Oficial PDF'
+                      }
+                      productSubtitle={
+                        pixModalMode === 'vip'
+                          ? 'Libere todos os 18 contratos, orçamentos, recibos e laudos oficiais ilimitados por 30 dias.'
+                          : 'PDF A4 formatado para RH, contador, advogado ou banco, com identificação e protocolo verificável.'
+                      }
+                      price={pixModalMode === 'vip' ? 19.9 : 5.9}
+                      showHolderFields={pixModalMode === 'laudo'}
+                      upgradeOffer={
+                        pixModalMode === 'laudo'
+                          ? {
+                              productId: 'combo_laudo_documento',
+                              price: 11.9,
+                              badge: 'COMBO ECONOMIA',
+                              title: 'Combo: Laudo Oficial + 1 Contrato/Documento Pronto',
+                              description:
+                                'Leve o Laudo Oficial deste cálculo + qualquer 1 documento/contrato da Central em PDF e Word (economize R$ 3,90).',
+                            }
+                          : undefined
+                      }
                       onUnlocked={async (result: PixUnlockResult) => {
+                        const verifyProductId =
+                          result.productId === 'passe_documentos_30d'
+                            ? 'passe_documentos_30d'
+                            : 'laudo_pdf_oficial';
                         const verifyRes = await fetch('/api/pix/verify-unlock', {
                           method: 'POST',
                           headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify({ unlockToken: result.unlockToken, productId: 'laudo_pdf_oficial' }),
+                          body: JSON.stringify({
+                            unlockToken: result.unlockToken,
+                            productId: verifyProductId,
+                          }),
                         });
                         if (verifyRes.ok) {
-                          const { handleExportOfficialLaudoPDF } = await import('./utils/exportPDF');
-                          await handleExportOfficialLaudoPDF(getStatePayload(), {
-                            holderName: result.holderName,
-                            holderDoc: result.holderDoc,
-                            orderId: result.orderId,
-                            protocol: result.protocol,
-                          });
-                          triggerToast(`✅ Laudo Oficial PDF liberado! Protocolo ${result.protocol}`);
+                          if (result.productId === 'passe_documentos_30d') {
+                            triggerToast(`👑 Passe VIP 30 Dias ativado! Protocolo ${result.protocol}`);
+                          } else if (result.productId === 'combo_laudo_documento') {
+                            triggerToast(
+                              `✅ Combo liberado (${result.protocol})! Laudo baixado + 1 Documento/Contrato desbloqueado na Central.`
+                            );
+                          } else {
+                            triggerToast(`✅ Laudo Oficial PDF liberado! Protocolo ${result.protocol}`);
+                          }
+
+                          if (hasActiveResult || result.productId !== 'passe_documentos_30d') {
+                            const { handleExportOfficialLaudoPDF } = await import('./utils/exportPDF');
+                            await handleExportOfficialLaudoPDF(getStatePayload(), {
+                              holderName: result.holderName,
+                              holderDoc: result.holderDoc,
+                              orderId: result.orderId,
+                              protocol: result.protocol,
+                            });
+                          }
                         }
                       }}
                     />
@@ -1859,8 +2057,39 @@ export default function App() {
                       )}
                     </div>
 
-                    {/* SEO and Sharing Retention Enhancers */}
+                    {/* SEO, Monetization & Sharing Retention Enhancers */}
                     <div className="flex flex-col gap-6 mt-6">
+                      {activeCalc && (
+                        <PostCalcMonetizationPanel
+                          calculatorId={activeCalculator}
+                          calculatorName={activeCalc.name}
+                          calculatorCategory={activeCalc.category}
+                          hasActiveResult={hasActiveResult}
+                          suggestedDocValues={(() => {
+                            const suggested: Record<string, string> = {};
+                            if (rescisaoCLTResults) {
+                              const total = rescisaoCLTResults.totalLiquido ?? rescisaoCLTResults.totalRescisao ?? rescisaoCLTResults.netAmount;
+                              if (total) suggested.valorEstimado = Number(total).toFixed(2).replace('.', ',');
+                            }
+                            if (financiamentoVeiculoResults?.valor_veiculo) {
+                              suggested.valorTotal = Number(financiamentoVeiculoResults.valor_veiculo).toFixed(2).replace('.', ',');
+                            }
+                            if (dynamicCalcOutputs) {
+                              const firstNumeric = Object.values(dynamicCalcOutputs).find(v => typeof v === 'number' && v > 0);
+                              if (typeof firstNumeric === 'number') {
+                                const formatted = firstNumeric.toFixed(2).replace('.', ',');
+                                suggested.valorTotal = suggested.valorTotal || formatted;
+                                suggested.valorFrete = formatted;
+                              }
+                            }
+                            return suggested;
+                          })()}
+                          onOpenLaudoPix={() => void handleOpenLaudoOrVip('laudo')}
+                          onOpenVipPassPix={() => void handleOpenLaudoOrVip('vip')}
+                          onDownloadWithVipPass={() => void handleOpenLaudoOrVip('laudo')}
+                          onNavigateDocument={(slug) => setLocation(slug ? `/documentos/${slug}` : '/documentos')}
+                        />
+                      )}
 
                       {/* Box 1: Sharing & Viral referrals (If results are generated) */}
                       {hasActiveResult && (
@@ -2399,6 +2628,29 @@ export default function App() {
         onCategoryClick={setActiveCategory}
         onCalculatorClick={selectCalculator}
         categories={CATEGORY_MAP}
+      />
+
+      <MobileStickyMonetizationBar
+        visible={Boolean(
+          hasActiveResult &&
+          !activeCategoryHub &&
+          normalizedLocation !== '/' &&
+          !normalizedLocation.startsWith('/guias') &&
+          !normalizedLocation.startsWith('/documentos') &&
+          ![
+            '/politica-de-privacidade',
+            '/termos-de-uso',
+            '/sobre',
+            '/contato',
+            '/cookies',
+            '/transparencia-adsense',
+            '/anunciantes',
+            '/desenvolvedores',
+            '/api',
+          ].includes(normalizedLocation)
+        )}
+        onOpenLaudoPix={() => void handleOpenLaudoOrVip('laudo')}
+        onOpenDocuments={() => setLocation('/documentos')}
       />
     </div>
   );

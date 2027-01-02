@@ -9,6 +9,7 @@ import {
   CATEGORY_HOME_DESCRIPTIONS
 } from './src/utils/seoContentGenerator';
 import { GUIDES_ARTICLES, getRelatedGuidesForCalculator } from './src/data/guidesArticles';
+import { DOCUMENTS_CATALOG, DOCUMENT_CATEGORY_LABELS } from './src/data/documentsCatalog';
 import { generateApiData } from './scripts/generateApiEndpoints';
 
 const distPath = path.resolve('./dist');
@@ -60,6 +61,7 @@ function buildHeaderHtml(_isHome = false): string {
       <a href="/" style="text-decoration: none; color: inherit;">${logoBlock}</a>
       <nav aria-label="Navegação principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 13px; font-weight: 700;">
         <a href="/" style="color: #334155; text-decoration: none;">Início</a>
+        <a href="/documentos" style="color: #065f46; background: #ecfdf5; padding: 7px 12px; border-radius: 8px; text-decoration: none;">Documentos &amp; Contratos</a>
         <a href="/guias" style="color: #1d4ed8; background: #eff6ff; padding: 7px 12px; border-radius: 8px; text-decoration: none;">Guias &amp; Artigos</a>
         <a href="/sobre" style="color: #334155; text-decoration: none;">Sobre</a>
         <a href="/contato" style="color: #334155; text-decoration: none;">Contato</a>
@@ -84,6 +86,7 @@ const sharedFooterHtml = `
       <div>
         <h4 style="color: #ffffff; font-size: 14px; font-weight: 700; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.5px;">Institucional &amp; Editorial</h4>
         <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px; line-height: 2;">
+          <li><a href="/documentos" style="color: #6ee7b7; font-weight: 700; text-decoration: none;">Documentos &amp; Contratos Prontos</a></li>
           <li><a href="/guias" style="color: #93c5fd; font-weight: 700; text-decoration: none;">Guias &amp; Artigos Educativos</a></li>
           <li><a href="/politica-de-privacidade" style="color: #cbd5e1; text-decoration: none;">Política de Privacidade (LGPD)</a></li>
           <li><a href="/cookies" style="color: #cbd5e1; text-decoration: none;">Política de Cookies</a></li>
@@ -283,6 +286,27 @@ const homeHtml = `
           <h3 style="margin-top: 0; font-size: 15px;"><a href="/tempo-viagem" style="color: #1d4ed8; text-decoration: none; font-weight: bold;">Calculadora de Tempo de Viagem Rodoviária</a></h3>
           <p style="font-size: 12.5px; color: #475569; line-height: 1.5; margin-bottom: 0;">Planeje a duração real do trajeto combinando distância em km, velocidade média efetiva e paradas na estrada.</p>
         </div>
+      </div>
+    </section>
+
+    <section style="margin-bottom: 45px; background: #0f172a; color: #ffffff; border-radius: 24px; padding: 28px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;">
+        <div>
+          <span style="display: inline-block; font-size: 11px; font-weight: 800; color: #6ee7b7; text-transform: uppercase;">PDF A4 + Word Editável</span>
+          <h2 style="font-size: 20px; margin: 4px 0 0; font-weight: 800; color: #ffffff;">Central de Contratos, Documentos e Orçamentos Prontos</h2>
+        </div>
+        <a href="/documentos" style="font-size: 13px; font-weight: 800; color: #0f172a; background: #10b981; padding: 9px 14px; border-radius: 10px; text-decoration: none;">Ver Todos (${DOCUMENTS_CATALOG.length} Modelos) &rarr;</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
+        ${DOCUMENTS_CATALOG.slice(0, 8).map(doc => `
+          <div style="border: 1px solid #334155; padding: 16px; border-radius: 14px; background: rgba(255,255,255,0.05);">
+            <span style="font-size: 10px; font-weight: 700; color: #6ee7b7;">${escapeHtml(doc.badge)} &bull; R$ ${doc.price.toFixed(2).replace('.', ',')}</span>
+            <h3 style="margin: 6px 0; font-size: 14px; font-weight: 800;">
+              <a href="/documentos/${doc.slug}" style="color: #ffffff; text-decoration: none;">${escapeHtml(doc.shortTitle)}</a>
+            </h3>
+            <p style="font-size: 12px; color: #cbd5e1; line-height: 1.5; margin: 0;">${escapeHtml(doc.subtitle)}</p>
+          </div>
+        `).join('')}
       </div>
     </section>
 
@@ -1024,6 +1048,158 @@ GUIDES_ARTICLES.forEach(article => {
   fs.writeFileSync(path.join(guidesDir, `${article.slug}.html`), rendered, 'utf8');
 });
 console.log('✅ Guides Hub and Articles pre-rendered!');
+
+// 4B. Pre-render Documents Hub (/documentos) & 18 Document Pages (/documentos/:slug)
+const docsHubUrl = 'https://www.brasilcalculadoras.com.br/documentos';
+const docsHubTitle = 'Central de Documentos, Contratos e Orçamentos Prontos em PDF e Word | Brasil Calculadoras';
+const docsHubDesc = 'Gere contratos de aluguel, compra e venda de veículo, pedido de demissão, recibos, recursos de multa e orçamentos em PDF A4 e Word editável em 1 minuto.';
+
+const docsHubSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": docsHubTitle,
+    "description": docsHubDesc,
+    "url": docsHubUrl
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.brasilcalculadoras.com.br/" },
+      { "@type": "ListItem", "position": 2, "name": "Documentos & Contratos", "item": docsHubUrl }
+    ]
+  }
+];
+
+const docsHubHtml = `
+  ${buildHeaderHtml(false)}
+  <main style="max-width: 1100px; margin: 0 auto; padding: 24px 20px; font-family: sans-serif;">
+    <nav style="font-size: 12px; color: #64748b; margin-bottom: 20px; font-weight: 600;">
+      <a href="/" style="color: #1d4ed8; text-decoration: none;">Início</a> / <span>Documentos &amp; Contratos Prontos</span>
+    </nav>
+    <header style="background: #0f172a; color: #ffffff; border-radius: 20px; padding: 34px; margin-bottom: 30px;">
+      <h1 style="font-size: 28px; margin: 0 0 12px; font-weight: 900;">Central de Documentos, Contratos e Orçamentos Prontos</h1>
+      <p style="font-size: 14.5px; color: #cbd5e1; line-height: 1.65; margin: 0; max-width: 780px;">
+        Preencha formulários guiados em menos de 1 minuto, visualize a prévia ao vivo e baixe em PDF A4 pronto para assinar (inclusive Gov.br) + Word (.doc) editável.
+      </p>
+    </header>
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px;">
+      ${DOCUMENTS_CATALOG.map(doc => `
+        <article style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px;">
+          <span style="display: inline-block; font-size: 11px; font-weight: 700; color: #065f46; background: #ecfdf5; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px;">${escapeHtml(DOCUMENT_CATEGORY_LABELS[doc.category])} &bull; R$ ${doc.price.toFixed(2).replace('.', ',')}</span>
+          <h2 style="font-size: 17px; margin: 0 0 8px; line-height: 1.35;">
+            <a href="/documentos/${doc.slug}" style="color: #0f172a; text-decoration: none;">${escapeHtml(doc.shortTitle)}</a>
+          </h2>
+          <p style="font-size: 13px; color: #475569; line-height: 1.55; margin: 0 0 14px;">${escapeHtml(doc.subtitle)}</p>
+          <a href="/documentos/${doc.slug}" style="display: inline-block; background: #059669; color: #ffffff; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 700;">Preencher &amp; Gerar</a>
+        </article>
+      `).join('')}
+    </section>
+  </main>
+  ${sharedFooterHtml}
+`;
+
+const docsDir = path.join(distPath, 'documentos');
+ensureDir(docsDir);
+const docsHubRendered = injectMetadata(template, docsHubTitle, docsHubDesc, docsHubUrl, docsHubSchema, docsHubHtml);
+fs.writeFileSync(path.join(docsDir, 'index.html'), docsHubRendered, 'utf8');
+fs.writeFileSync(path.join(distPath, 'documentos.html'), docsHubRendered, 'utf8');
+
+DOCUMENTS_CATALOG.forEach(doc => {
+  const canonicalUrl = `https://www.brasilcalculadoras.com.br/documentos/${doc.slug}`;
+  const relatedCalcs = doc.relatedCalculatorIds
+    .map(id => CALCULATORS_CATALOG.find(c => c.id === id))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+  const docHtml = `
+    ${buildHeaderHtml(false)}
+    <main style="max-width: 960px; margin: 0 auto; padding: 24px 20px; font-family: sans-serif;">
+      <nav style="font-size: 12px; color: #64748b; margin-bottom: 20px; font-weight: 600;">
+        <a href="/" style="color: #1d4ed8; text-decoration: none;">Início</a> /
+        <a href="/documentos" style="color: #1d4ed8; text-decoration: none;">Documentos</a> /
+        <span>${escapeHtml(doc.shortTitle)}</span>
+      </nav>
+      <article style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px; margin-bottom: 30px;">
+        <span style="display: inline-block; font-size: 11px; font-weight: 800; color: #065f46; background: #ecfdf5; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;">
+          ${escapeHtml(DOCUMENT_CATEGORY_LABELS[doc.category])} &bull; PDF + Word (.doc) &bull; R$ ${doc.price.toFixed(2).replace('.', ',')}
+        </span>
+        <h1 style="font-size: 27px; color: #0f172a; margin: 0 0 12px; font-weight: 900;">${escapeHtml(doc.title)}</h1>
+        <p style="font-size: 15px; color: #475569; line-height: 1.65; margin: 0 0 20px;">${escapeHtml(doc.subtitle)}</p>
+
+        <h2 style="font-size: 17px; color: #0f172a; margin: 0 0 10px; font-weight: 800;">O que inclui este modelo</h2>
+        <ul style="padding-left: 20px; margin: 0 0 22px; color: #334155; font-size: 14px; line-height: 1.7;">
+          ${doc.benefits.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+        </ul>
+
+        <h2 style="font-size: 17px; color: #0f172a; margin: 0 0 10px; font-weight: 800;">Orientação Jurídica &amp; Validade Prática</h2>
+        <p style="font-size: 14px; color: #334155; line-height: 1.7; margin: 0 0 22px;">${escapeHtml(doc.educationalSummary)}</p>
+
+        ${relatedCalcs.length > 0 ? `
+          <section style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 14px; padding: 18px; margin-bottom: 24px;">
+            <h2 style="font-size: 15px; color: #0f172a; margin: 0 0 10px; font-weight: 800;">Calculadoras Relacionadas (Gratuitas)</h2>
+            <ul style="margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.8;">
+              ${relatedCalcs.map(c => `<li><a href="/${c.id}" style="color: #1d4ed8; font-weight: 700; text-decoration: none;">${escapeHtml(c.name)}</a></li>`).join('')}
+            </ul>
+          </section>
+        ` : ''}
+
+        <section style="border-top: 1px solid #e2e8f0; padding-top: 20px;">
+          <h2 style="font-size: 18px; color: #0f172a; margin: 0 0 14px; font-weight: 800;">Perguntas Frequentes</h2>
+          ${doc.faq.map(f => `
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 10px;">
+              <h3 style="font-size: 14px; color: #0f172a; margin: 0 0 6px; font-weight: 700;">${escapeHtml(f.q)}</h3>
+              <p style="font-size: 13px; color: #475569; line-height: 1.6; margin: 0;">${escapeHtml(f.a)}</p>
+            </div>
+          `).join('')}
+        </section>
+      </article>
+    </main>
+    ${sharedFooterHtml}
+  `;
+
+  const docSchemas: any[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": doc.title,
+      "description": doc.seoDescription,
+      "url": canonicalUrl,
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": doc.price.toFixed(2),
+        "priceCurrency": "BRL"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.brasilcalculadoras.com.br/" },
+        { "@type": "ListItem", "position": 2, "name": "Documentos & Contratos", "item": docsHubUrl },
+        { "@type": "ListItem", "position": 3, "name": doc.shortTitle, "item": canonicalUrl }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": doc.faq.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
+    }
+  ];
+
+  const rendered = injectMetadata(template, doc.seoTitle, doc.seoDescription, canonicalUrl, docSchemas, docHtml);
+  const slugDir = path.join(docsDir, doc.slug);
+  ensureDir(slugDir);
+  fs.writeFileSync(path.join(slugDir, 'index.html'), rendered, 'utf8');
+  fs.writeFileSync(path.join(docsDir, `${doc.slug}.html`), rendered, 'utf8');
+});
+console.log(`✅ Documents Hub and ${DOCUMENTS_CATALOG.length} Document pages pre-rendered!`);
 
 // 5. Pre-render Institutional & Legal Pages (Monetag & E-E-A-T Compliance)
 const legalPagesConfig = [

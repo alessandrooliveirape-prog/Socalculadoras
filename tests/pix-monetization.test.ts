@@ -8,10 +8,13 @@ import {
   handlePixStatus,
   handlePixVerifyUnlock,
   isSafePublicImageUrl,
+  PIX_PRODUCTS,
   resetPixTestState,
   signToken,
   verifyToken,
 } from '../api/_pixEngine';
+import { DOCUMENTS_CATALOG, getRecommendedDocumentsForCalculator } from '../src/data/documentsCatalog';
+import { CALCULATORS_CATALOG } from '../src/data/calculatorsCatalog';
 
 const TEST_SECRET = 'test-hmac-secret-brasilcalculadoras-2026-abcdef012345';
 const TEST_MP_TOKEN = 'APP_USR-test-bc-token-888888';
@@ -201,3 +204,205 @@ test('Layer 5 (E2E): create PIX (R$ 5,90) -> approved status -> verify-unlock su
     globalThis.fetch = origFetch;
   }
 });
+
+test('Layer 6 (Multi-Product PIX): server enforces exact price for all 5 catalog products regardless of client amount', async () => {
+  resetPixTestState();
+  process.env.NODE_ENV = 'production';
+  process.env.MERCADOPAGO_ACCESS_TOKEN = TEST_MP_TOKEN;
+  process.env.PAYMENT_HMAC_SECRET = TEST_SECRET;
+
+  const expectedPrices: Record<string, number> = {
+    laudo_pdf_oficial: 5.9,
+    documento_avulso_pdf: 7.9,
+    contrato_completo_pro: 9.9,
+    combo_laudo_documento: 11.9,
+    passe_documentos_30d: 19.9,
+  };
+
+  assert.deepEqual(Object.keys(PIX_PRODUCTS).sort(), Object.keys(expectedPrices).sort());
+
+  const origFetch = globalThis.fetch;
+  let lastSentAmount = 0;
+
+  globalThis.fetch = (async (_url: any, init: any = {}) => {
+    const body = JSON.parse(init.body || '{}');
+    lastSentAmount = body.transaction_amount;
+    return new Response(
+      JSON.stringify({
+        id: 888999,
+        status: 'pending',
+        point_of_interaction: { transaction_data: { qr_code: '000201PIX...', qr_code_base64: 'iVBORw0KGgo=' } },
+      }),
+      { status: 201 }
+    );
+  }) as any;
+
+  try {
+    for (const [productId, expectedAmount] of Object.entries(expectedPrices)) {
+      const res = createMockRes();
+      await handlePixCreate(
+        {
+          method: 'POST',
+          headers: {},
+          body: { productId, resourceId: 'doc-teste', email: `${productId}@bc.com`, amount: 0.01 },
+        },
+        res
+      );
+      assert.equal(res.statusCode, 200);
+      assert.equal(lastSentAmount, expectedAmount);
+      assert.equal(res.body.amount, expectedAmount);
+    }
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('Layer 7 (VIP 30d & Combo Authorization): VIP unlocks all for 30 days, combo unlocks laudo/docs only, laudo is scoped', async () => {
+  resetPixTestState();
+  process.env.NODE_ENV = 'production';
+  process.env.MERCADOPAGO_ACCESS_TOKEN = TEST_MP_TOKEN;
+  process.env.PAYMENT_HMAC_SECRET = TEST_SECRET;
+
+  const origFetch = globalThis.fetch;
+  let idempKey = '';
+
+  globalThis.fetch = (async (url: any, init: any = {}) => {
+    const u = String(url);
+    if (u === 'https://api.mercadopago.com/v1/payments' && init.method === 'POST') {
+      idempKey = init.headers['X-Idempotency-Key'];
+      return new Response(
+        JSON.stringify({
+          id: 950001,
+          status: 'pending',
+          point_of_interaction: { transaction_data: { qr_code: '000201VIP...', qr_code_base64: 'iVBORw0KGgo=' } },
+        }),
+        { status: 201 }
+      );
+    }
+    if (u.includes('api.mercadopago.com/v1/payments/950001')) {
+      return new Response(
+        JSON.stringify({ id: 950001, status: 'approved', transaction_amount: 19.9, external_reference: idempKey }),
+        { status: 200 }
+      );
+    }
+    return new Response('{}', { status: 200 });
+  }) as any;
+
+  try {
+    // 1) VIP 30 days flow
+    const vipCreate = createMockRes();
+    await handlePixCreate(
+      { method: 'POST', headers: {}, body: { productId: 'passe_documentos_30d', resourceId: 'passe-vip-30d', email: 'vip@bc.com' } },
+      vipCreate
+    );
+    assert.equal(vipCreate.statusCode, 200);
+
+    const vipStatus = createMockRes();
+    await handlePixStatus({ method: 'GET', headers: {}, query: { orderToken: vipCreate.body.orderToken } }, vipStatus);
+    assert.equal(vipStatus.statusCode, 200);
+    assert.equal(vipStatus.body.isApproved, true);
+    assert.equal(vipStatus.body.unlocksAll, true);
+    assert.ok(vipStatus.body.expiresAt - Date.now() > 29 * 24 * 60 * 60 * 1000);
+
+    for (const target of ['laudo_pdf_oficial', 'documento_avulso_pdf', 'contrato_completo_pro', 'passe_documentos_30d']) {
+      const verify = createMockRes();
+      await handlePixVerifyUnlock(
+        { method: 'POST', headers: {}, body: { unlockToken: vipStatus.body.unlockToken, productId: target } },
+        verify
+      );
+      assert.equal(verify.statusCode, 200);
+      assert.equal(verify.body.valid, true);
+    }
+
+    // 2) Combo token unlocks laudo & docs, but NOT passe_documentos_30d
+    const comboToken = await signToken(
+      {
+        kind: 'unlock',
+        site: 'brasilcalculadoras',
+        orderId: 'combo-01',
+        externalId: '888',
+        productId: 'combo_laudo_documento',
+        resourceId: 'calculadora-de-rescisao-clt',
+        email: 'combo@bc.com',
+        amountCents: 1190,
+        protocol: 'BC-COMBO001',
+        iat: Date.now(),
+        exp: Date.now() + 60_000,
+      },
+      TEST_SECRET
+    );
+
+    for (const target of ['laudo_pdf_oficial', 'documento_avulso_pdf', 'contrato_completo_pro']) {
+      const v = createMockRes();
+      await handlePixVerifyUnlock({ method: 'POST', headers: {}, body: { unlockToken: comboToken, productId: target } }, v);
+      assert.equal(v.statusCode, 200);
+    }
+    const comboDenied = createMockRes();
+    await handlePixVerifyUnlock(
+      { method: 'POST', headers: {}, body: { unlockToken: comboToken, productId: 'passe_documentos_30d' } },
+      comboDenied
+    );
+    assert.equal(comboDenied.statusCode, 403);
+
+    // 3) Single laudo token CANNOT unlock contrato_completo_pro or passe_documentos_30d
+    const laudoToken = await signToken(
+      {
+        kind: 'unlock',
+        site: 'brasilcalculadoras',
+        orderId: 'laudo-01',
+        externalId: '777',
+        productId: 'laudo_pdf_oficial',
+        resourceId: 'juros-compostos',
+        email: 'laudo@bc.com',
+        amountCents: 590,
+        protocol: 'BC-LAUDO001',
+        iat: Date.now(),
+        exp: Date.now() + 60_000,
+      },
+      TEST_SECRET
+    );
+
+    for (const forbidden of ['contrato_completo_pro', 'documento_avulso_pdf', 'passe_documentos_30d']) {
+      const denied = createMockRes();
+      await handlePixVerifyUnlock(
+        { method: 'POST', headers: {}, body: { unlockToken: laudoToken, productId: forbidden } },
+        denied
+      );
+      assert.equal(denied.statusCode, 403);
+    }
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('Layer 8 (Catalog Integrity): 18 unique documents, valid calculator cross-links, and renderSections output', () => {
+  assert.equal(DOCUMENTS_CATALOG.length, 18);
+
+  const slugs = new Set<string>();
+  const calcIds = new Set(CALCULATORS_CATALOG.map((c) => c.id));
+
+  for (const doc of DOCUMENTS_CATALOG) {
+    assert.ok(doc.slug && !slugs.has(doc.slug), `Duplicate or empty slug: ${doc.slug}`);
+    slugs.add(doc.slug);
+
+    assert.ok(PIX_PRODUCTS[doc.productId], `Invalid productId on ${doc.slug}: ${doc.productId}`);
+    assert.equal(doc.price, PIX_PRODUCTS[doc.productId].amount, `Price mismatch on ${doc.slug}`);
+    assert.ok(doc.relatedCalculatorIds.length >= 2, `Expected >=2 related calcs on ${doc.slug}`);
+
+    for (const cid of doc.relatedCalculatorIds) {
+      assert.ok(calcIds.has(cid), `Broken relatedCalculatorId "${cid}" in ${doc.slug}`);
+    }
+
+    const sections = doc.renderSections(doc.exampleValues);
+    assert.ok(sections.length >= 2, `Expected >=2 sections for ${doc.slug}`);
+    for (const sec of sections) {
+      assert.ok(sec.heading.trim().length > 0);
+      assert.ok(sec.paragraphs.length >= 1);
+      assert.ok(sec.paragraphs.every((p) => p.trim().length > 10));
+    }
+  }
+
+  const recs = getRecommendedDocumentsForCalculator('calculadora-de-rescisao-clt', 'profissoes');
+  assert.equal(recs.length, 2);
+});
+

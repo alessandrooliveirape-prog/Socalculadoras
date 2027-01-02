@@ -3,12 +3,13 @@ import path from 'path';
 import { CALCULATORS_CATALOG } from './src/data/calculatorsCatalog';
 import { CATEGORY_KEY_TO_SLUG, CATEGORY_MAP_RAW } from './src/utils/seoContentGenerator';
 import { GUIDES_ARTICLES } from './src/data/guidesArticles';
+import { DOCUMENTS_CATALOG } from './src/data/documentsCatalog';
 
 const sitemapPath = path.resolve('./public/sitemap.xml');
 
 // Data real de revisão editorial — atualizada apenas quando há mudanças reais no conteúdo,
 // evitando que o cron diário reescreva <lastmod> todos os dias e desperdice crawl budget.
-const CONTENT_LASTMOD = '2026-12-08';
+const CONTENT_LASTMOD = '2027-01-02';
 const seenUrls = new Set<string>(['https://www.brasilcalculadoras.com.br/']);
 
 let xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -50,6 +51,34 @@ CALCULATORS_CATALOG.forEach((calc) => {
     <lastmod>${CONTENT_LASTMOD}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
+  </url>`;
+});
+
+// Central de Documentos e Contratos Prontos (/documentos)
+const docsHubLoc = 'https://www.brasilcalculadoras.com.br/documentos';
+if (!seenUrls.has(docsHubLoc)) {
+  seenUrls.add(docsHubLoc);
+  xml += `
+  <!-- Central de Documentos, Contratos e Orçamentos Prontos -->
+  <url>
+    <loc>${docsHubLoc}</loc>
+    <lastmod>${CONTENT_LASTMOD}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>`;
+}
+
+DOCUMENTS_CATALOG.forEach((doc) => {
+  const loc = `https://www.brasilcalculadoras.com.br/documentos/${doc.slug}`;
+  if (seenUrls.has(loc)) return;
+  seenUrls.add(loc);
+  xml += `
+  <!-- Documento: ${doc.shortTitle} -->
+  <url>
+    <loc>${loc}</loc>
+    <lastmod>${CONTENT_LASTMOD}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>`;
 });
 

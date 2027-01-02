@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Menu, Search, Share2, X } from 'lucide-react';
+import { BookOpen, FileText, Menu, Search, Share2, X } from 'lucide-react';
 import { CalculatorDef, CalculatorId } from '../types';
 import { CATEGORY_MAP_RAW } from '../utils/seoContentGenerator';
 
@@ -103,6 +103,21 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
             }`}
           >
             Início
+          </a>
+          <a
+            href="/documentos"
+            onClick={(e) => handleNavClick(e, '/documentos')}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-bold transition-colors whitespace-nowrap ${
+              activePath === '/documentos' || activePath.startsWith('/documentos/')
+                ? 'bg-emerald-600 text-white border-emerald-600'
+                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
+            }`}
+          >
+            <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Documentos</span>
+            <span className="hidden md:inline-block text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white">
+              PDF
+            </span>
           </a>
           <a
             href="/guias"

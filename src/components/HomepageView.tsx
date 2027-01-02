@@ -23,6 +23,7 @@ import {
 import { CALCULATORS_CATALOG, CATEGORY_MAP } from '../data/calculatorsCatalog';
 import { CATEGORY_KEY_TO_SLUG, CATEGORY_MAP_RAW, CATEGORY_HOME_DESCRIPTIONS } from '../utils/seoContentGenerator';
 import { GUIDES_ARTICLES } from '../data/guidesArticles';
+import { DOCUMENTS_CATALOG } from '../data/documentsCatalog';
 import { AffiliateRecommendationCard } from './AffiliateRecommendationCard';
 
 function normalizeSearchText(text: string): string {
@@ -90,6 +91,16 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
           const haystack = `${c.name} ${c.description} ${(c.tags || []).join(' ')}`;
           return matchesSearchTokens(haystack, tokens);
         }).slice(0, 10);
+      })();
+
+  const docSearchResults = searchQuery.trim() === ''
+    ? []
+    : (() => {
+        const tokens = normalizeSearchText(searchQuery).split(/\s+/).filter(Boolean);
+        return DOCUMENTS_CATALOG.filter(d => {
+          const haystack = `${d.title} ${d.shortTitle} ${d.subtitle} ${d.category}`;
+          return matchesSearchTokens(haystack, tokens);
+        }).slice(0, 5);
       })();
 
   const RISING_TOOLS = [
@@ -215,26 +226,47 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                 <span className="text-[10px] font-bold text-slate-600 uppercase tracking-widest px-4 mb-2 block select-none">
                   Resultados Correspondentes
                 </span>
-                <div className="max-h-[280px] overflow-y-auto flex flex-col px-2">
-                  {searchResults.length === 0 ? (
+                <div className="max-h-[300px] overflow-y-auto flex flex-col px-2">
+                  {searchResults.length === 0 && docSearchResults.length === 0 ? (
                     <p className="text-center py-6 text-xs text-slate-600 font-medium select-none">
                       Nenhuma ferramenta localizada para "{searchQuery}".
                     </p>
                   ) : (
-                    searchResults.map(c => (
-                      <button
-                        type="button"
-                        key={c.id}
-                        onClick={() => onSelectCalculator(c.id)}
-                        className="w-full text-left flex justify-between items-center p-2.5 hover:bg-blue-50/50 cursor-pointer rounded-xl transition-all"
-                      >
-                        <div className="truncate pr-4">
-                          <span className="block text-xs font-bold text-slate-900">{c.name}</span>
-                          <p className="text-[10px] text-slate-600 truncate mt-0.5 font-normal">{c.description}</p>
-                        </div>
-                        <ChevronRight className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
-                      </button>
-                    ))
+                    <>
+                      {docSearchResults.map(doc => (
+                        <button
+                          type="button"
+                          key={doc.slug}
+                          onClick={() => onNavigate?.(`/documentos/${doc.slug}`)}
+                          className="w-full text-left flex justify-between items-center p-2.5 hover:bg-emerald-50 cursor-pointer rounded-xl transition-all"
+                        >
+                          <div className="truncate pr-4">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                                DOCUMENTO
+                              </span>
+                              <span className="block text-xs font-bold text-slate-900 truncate">{doc.shortTitle}</span>
+                            </div>
+                            <p className="text-[10px] text-slate-600 truncate mt-0.5 font-normal">{doc.subtitle}</p>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+                        </button>
+                      ))}
+                      {searchResults.map(c => (
+                        <button
+                          type="button"
+                          key={c.id}
+                          onClick={() => onSelectCalculator(c.id)}
+                          className="w-full text-left flex justify-between items-center p-2.5 hover:bg-blue-50/50 cursor-pointer rounded-xl transition-all"
+                        >
+                          <div className="truncate pr-4">
+                            <span className="block text-xs font-bold text-slate-900">{c.name}</span>
+                            <p className="text-[10px] text-slate-600 truncate mt-0.5 font-normal">{c.description}</p>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
+                        </button>
+                      ))}
+                    </>
                   )}
                 </div>
               </div>
@@ -333,6 +365,80 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
               </div>
               <span className="text-[9.5px] font-mono font-bold text-emerald-700 uppercase tracking-wide inline-flex items-center gap-0.5 mt-3 select-none">
                 Acessar simulador <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Central de Contratos, Documentos e Orçamentos Prontos (PDF + Word) */}
+      <section className="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-800 flex flex-col gap-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>PDF A4 + Word Editável • Liberação Instantânea</span>
+            </span>
+            <h2 className="text-lg sm:text-xl font-display font-black text-white">
+              Central de Contratos, Documentos e Orçamentos Prontos
+            </h2>
+            <p className="text-xs text-slate-300 max-w-2xl">
+              Preencha em 1 minuto, veja a prévia grátis ao vivo e baixe em PDF pronto para assinar no Gov.br + arquivo Word editável.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <a
+              href="/documentos"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate?.('/documentos');
+              }}
+              className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 no-underline transition-colors"
+            >
+              <span>Ver Todos os 18 Modelos</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="/documentos"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate?.('/documentos');
+              }}
+              className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 no-underline transition-colors"
+            >
+              <span>Passe VIP 30d (R$ 19,90)</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {DOCUMENTS_CATALOG.slice(0, 8).map((doc) => (
+            <a
+              key={doc.slug}
+              href={`/documentos/${doc.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate?.(`/documentos/${doc.slug}`);
+              }}
+              className="bg-white/5 hover:bg-white/10 border border-white/15 hover:border-emerald-400/50 rounded-2xl p-4 flex flex-col justify-between gap-2.5 transition-all no-underline group"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-[9.5px] font-bold uppercase tracking-wider text-emerald-300">
+                    {doc.badge}
+                  </span>
+                  <span className="text-[11px] font-black text-white bg-emerald-600/40 px-2 py-0.5 rounded-full">
+                    R$ {doc.price.toFixed(2).replace('.', ',')}
+                  </span>
+                </div>
+                <h3 className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors leading-snug">
+                  {doc.shortTitle}
+                </h3>
+                <p className="text-[11px] text-slate-300 mt-1 line-clamp-2">{doc.subtitle}</p>
+              </div>
+              <span className="text-[10.5px] font-bold text-emerald-300 inline-flex items-center gap-1">
+                <span>Preencher agora</span>
+                <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
               </span>
             </a>
           ))}
